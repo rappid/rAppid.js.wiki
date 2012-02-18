@@ -1,1 +1,4 @@
-Welcome to the rAppid.js wiki!
+# rAppid.js
+## Introduction
+
+rAppid.js is a declarative JavaScript web application using for rapid web application development. It uses XML to define the structure of applications, modules, components and views and JavaScript for the business logic of the application. The XML (xaml) gets translated to javascript components during runtime which will render itself as HTML5 DOM elements. This enables a rapid development of applications.
