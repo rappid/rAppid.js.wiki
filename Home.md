@@ -10,8 +10,10 @@ rAppid.js is currently in an early state, defining the component life cycle and 
 ## Features 
 * Dependency loading (via requirejs)
 * Combination of XAML-Components and HTML5
-* Code behind
+* Code behind XML
 * Model-View Binding
-* Two-ways Binding
+* Two-Way Binding
 * Dependency Injection
 * Inline JavaScript usage in XAML
+* Active Record Pattern for Models
+* Single Instance Model Stores
