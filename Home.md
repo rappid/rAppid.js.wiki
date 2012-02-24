@@ -15,5 +15,6 @@ rAppid.js is currently in an early state, defining the component life cycle and 
 * Two-Way Binding
 * Dependency Injection
 * Inline JavaScript usage in XAML
+* Virtual / Computed Attributes
 * Active Record Pattern for Models
 * Single Instance Model Stores
