@@ -7,7 +7,7 @@ var Person = Bindable.inherit({
    }.on('firstname','lastname')
 });
 ```
-In this example we define fullName as virtual attribute, which is a simple string concat. 
+In this example we define fullName as virtual attribute, which is a simple string concatenation. 
 Through the definition of on('firstname','lastname') we tell the class that this is a virtual attribute which should be re-calculated every time the firstname or the lastname changes.
 
 You can also bind your virtual attributes on other virtual attributes. For example:
