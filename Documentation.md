@@ -76,10 +76,10 @@ In this way you can also access **virtual attributes**.
 Two-Way bindings are mostly used to propagate changes of view attributes back to the model. The following example shows how to define two-way bindings.
 ```html
 <div>
-   <input type="text" value="{{person.firstname}}">
-   <input type="text" value="{{person.lastname}}">
+   <input type="text" value="{{person.firstname}}"/>
+   <input type="text" value="{{person.lastname}}"/>
    <br/>
-   <input type="text" value="{{person.address.city}}">
+   <input type="text" value="{{person.address.city}}"/>
 </div>
 ```
 When the user types something in the input element, the changed value is propagated to the defined attribute of the person model.
