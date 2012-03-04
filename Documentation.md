@@ -7,6 +7,9 @@ var Person = Bindable.inherit({
    }.on('firstname','lastname')
 });
 ```
+In this example we define fullName as virtual attribute, which is a simple string concat. 
+Through the definition of on('firstname','lastname') we tell the class that this is a virtual attribute which should be re-calculated every time the firstname or the lastname changes.
+
 You can also bind your virtual attributes on other virtual attributes. For example:
 ```js
 var Person = Bindable.inherit({
@@ -18,10 +21,6 @@ var Person = Bindable.inherit({
    }.on('fullName','title')
 });
 ```
-
-
-In this example we define fullName as virtual attribute, which is a simple string concat. 
-Through the definition of on('firstname','lastname') we tell the class that this is a virtual attribute which should be re-calculated every time the firstname or the lastname changes.
 
 ## Bindings
 Bindings are used to keep attributes of different objects in sync. They can be created in code or declarative in XML. Usually you will use bindings to bind model attributes on view attributes and the other way around.
