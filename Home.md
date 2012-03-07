@@ -18,3 +18,5 @@ rAppid.js is currently in an early state, defining the component life cycle and 
 * Virtual / Computed Attributes
 * Active Record Pattern for Models
 * Single Instance Model Stores
+* Datasources with Processors (RestDataSource + JSON Processor, XMLProcessor in future)
+* Abstract data access layer, which will later supports MongoDb
