@@ -1,3 +1,4 @@
+
 # Bindings
 
 Bindings are used to keep attributes of different objects in sync. They can be created in code or declarative in XML. Usually you will use bindings to bind model attributes on view attributes and the other way around.
