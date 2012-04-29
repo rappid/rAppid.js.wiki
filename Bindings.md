@@ -1,6 +1,4 @@
-This page documents all core concepts and their usage.
-
-## Bindings
+# Bindings
 
 Bindings are used to keep the view and model in sync. They can be created in code or declarative in XML. Usually you will use bindings to bind model attributes on view attributes and the other way around.
 
