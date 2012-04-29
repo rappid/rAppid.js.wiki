@@ -1,12 +1,13 @@
+This page documents all core concepts and their usage.
 
 # Bindings
 
-Bindings are used to keep attributes of different objects in sync. They can be created in code or declarative in XML. Usually you will use bindings to bind model attributes on view attributes and the other way around.
+Bindings are used to keep the view and model in sync. They can be created in code or declarative in XML. Usually you will use bindings to bind model attributes on view attributes and the other way around.
 
 The initial value of a binding must be declared in the initialize-method in the script tag or somewhere in a parent element. Otherwise rAppid:js won't find the binding scope. 
 ```javascript
 // initialize function in script tag
-function(){
+initialize: function(){
    this.set('containerClass','my-class');
    this.set('name', 'Bob');
 }
