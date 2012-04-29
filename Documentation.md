@@ -1,6 +1,6 @@
 This page documents all core concepts and their usage.
 
-# Bindings
+## Bindings
 
 Bindings are used to keep the view and model in sync. They can be created in code or declarative in XML. Usually you will use bindings to bind model attributes on view attributes and the other way around.
 
@@ -55,7 +55,7 @@ Sometime you have attributes where no changes are excepted. To make the renderin
 </div>
 ```
 
-## Using functions inside Bindings
+### Using functions inside Bindings
 You can also access functions inside bindings. For example, think of a fullName method inside the person model, which returns the first- and lastname of the person.
 ```js
 var Person = Bindable.inherit({
@@ -70,10 +70,11 @@ To access this function we just need to write the following binding.
 {person.fullName()}
 </div>
 ```
-Through the definition of onChange('firstname','lastname') we tell the binding that it should be re-calculated every time the _firstname_ or the _lastname_ changes.
+Through the definition of `onChange('firstname','lastname')` we tell the binding that it should be re-calculated every time the _firstname_ or the _lastname_ changes.
 
-### Using parameters
-You can also use parameters inside the functions. The following types are allowed:
+**Using parameters**
+
+You can also pass parameters to a function binding. The following types are allowed:
 * Strings: 'myString' (Important: Use only _'_ not _"_)
 * Numbers: 123
 * Bindings like `{a.b.c.d()}`
@@ -82,7 +83,7 @@ You can also use parameters inside the functions. The following types are allowe
 If you are using a binding as parameter every change of the binding, will trigger the function and so the parent binding.
 See I18n section for examples.
 
-## Two-Way Bindings
+### Two-Way Bindings
 
 Two-Way bindings are mostly used to propagate changes of view attributes back to the model. The following example shows how to define two-way bindings.
 ```html
