@@ -80,7 +80,7 @@ You can also pass parameters to a function binding. The following types are allo
 * Bindings like `{a.b.c.d()}`
 * Static Bindings like `${a.b.c()}`
 
-If you are using a binding as parameter every change of the binding, will trigger the function and so the parent binding.
+If you are using a binding as parameter every change of the binding will trigger the function and so the parent binding.
 See I18n section for examples.
 
 ### Two-Way Bindings
