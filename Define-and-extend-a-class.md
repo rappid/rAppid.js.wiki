@@ -2,7 +2,7 @@ rAppid.js uses **requirejs** and **inherit.js** to define and extend classes.
 
 The full qualified name of your class is defined by it's file path. For example:
 ```
-// Path                 Full-qualified Classname
+// Path                 Full-qualified class name
 /app/data/MyClass.js -> app/data/MyClass
 /app/Example.js      -> app/Example
 ```
