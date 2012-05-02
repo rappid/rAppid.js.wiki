@@ -52,7 +52,7 @@ The super of an overridden method can be called with `this.callBase()`. If you d
   }
 ```
 
-###  Test Type of class
+###  Test type of class
 To check the type of a class instance, you can use `instanceof`:
 
 ```javascript
