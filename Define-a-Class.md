@@ -17,8 +17,6 @@ define(['app/data/MySuperClass'],function(MySuperClass){
       // class constructor
       ctor: function(){
          
-         // call super ctor
-         this.base.callBase();
       },
       // class methods
       foo: function(){
@@ -30,12 +28,34 @@ define(['app/data/MySuperClass'],function(MySuperClass){
 
 The first parameter of `define` expects an array of dependencies with their full-qualified class names. In this example we only want to inherit from `app/data/MySuperClass`. The second parameter of `define` takes a function which will return the extended class (`app/data/MyClass`). The function get's all required dependencies as input parameters.
 
-The required class get`s extended with `MySuperClass.inherit(...)`. As first parameter of `inherit` you can set a custom class name, which will be accessible on the prototype of your class instances. 
+Classes get extended with inherit.js `MySuperClass.inherit(...)`. As first parameter of `inherit` you can set a custom class name, which will be accessible on the prototype of your class instances. 
 
 The second parameter of inherit is a hash, which contains all class methods and static attributes.
 
-###  Test Type of class
+### The constructor
+The constructor is called `ctor`
 
+
+### Calling the super
+The super of an overridden method can be called with `this.callBase()`. If you define no arguments, all arguments of your child method are passed. (See `foo`) Otherwise you can pass your own arguments. (See `bar`)
+```javascript
+  return MySuperClass.inherit('app.data.MyClass',{
+      ...
+      // simple use of callBase
+      foo: function(x,y){
+         // passes x and y silently
+         this.callBase();
+      }
+      // advanced use of callBase
+      bar: function(a,b,c){
+          var t;
+          // passes t and c
+          this.callBase(t,c);
+      }
+  }
+```
+
+###  Test Type of class
 To check the type of a class instance, you can use `instanceof`:
 
 ```javascript
@@ -45,7 +65,6 @@ if(myObject instanceof MyClass){
 }
 ...
 ```
-
 
 
 
