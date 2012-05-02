@@ -28,9 +28,9 @@ define(['app/data/MySuperClass'],function(MySuperClass){
 });
 ```
 
-The first parameter of `define` expects an array of dependencies with their full-qualified classnames. In this example we only want to inherit from `app/data/MySuperClass`. The second parameter of `define` takes a function which will return the extended class. The function get's all required dependencies as input parameters.
+The first parameter of `define` expects an array of dependencies with their full-qualified class names. In this example we only want to inherit from `app/data/MySuperClass`. The second parameter of `define` takes a function which will return the extended class (`app/data/MyClass`). The function get's all required dependencies as input parameters.
 
-The required class is then extended with `MySuperClass.inherit(...)`. As first parameter of `inherit` you can set a custom className, which then will be accessible on the prototype of your class instances. 
+The required class get`s extended with `MySuperClass.inherit(...)`. As first parameter of `inherit` you can set a custom class name, which will be accessible on the prototype of your class instances. 
 
 The second parameter of inherit is a hash, which contains all class methods and static attributes.
 
