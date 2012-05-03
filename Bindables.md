@@ -77,8 +77,26 @@ You can listen for attribute changes by binding on this event types.
       console.log(e.$); // outputs a hash of all changed attributes
   });
 ```
+Sometime it's necessary to prevent triggering the `change` events. In this case you can pass an option hash into the `set` method with `silent: true`.
 
-To access an attribute you can call the `get` method or use the `$`.
+```javascript
+  // variant #1
+  task.set('completed',true, {silent: true});
+  // variant #2
+  task.set({completed: true}, {silent: true});
+```
+
+The option parameter can also be `used` to `unset` and delete attributes. For example:
+
+```javascript
+  // variant #1
+  task.set('completed',true, {unset: true});
+  // variant #2
+  task.set({completed: null, title: null}, {unset: true});
+```
+
+
+To access an attribute from outside you can call the `get` method or use the `$`.
 
 ```javascript
   var title = task.get('title');
