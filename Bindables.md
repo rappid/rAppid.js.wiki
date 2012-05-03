@@ -77,7 +77,7 @@ You can listen for attribute changes by binding on this event types.
       console.log(e.$); // outputs a hash of all changed attributes
   });
 ```
-Sometime it's necessary to prevent triggering the `change` events. In this case you can pass an option hash into the `set` method with `silent: true`.
+Sometime it's necessary to prevent triggering the **change** events. In this case you can pass an option hash into the `set` method with `{silent: true}`.
 
 ```javascript
   // variant #1
@@ -86,7 +86,7 @@ Sometime it's necessary to prevent triggering the `change` events. In this case 
   task.set({completed: true}, {silent: true});
 ```
 
-The option parameter can also be `used` to `unset` and delete attributes. For example:
+The option parameter can also be used to **unset** and **delete** attributes. For example:
 
 ```javascript
   // variant #1
