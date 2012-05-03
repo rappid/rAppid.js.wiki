@@ -78,7 +78,7 @@ You can listen for attribute changes by binding on this event types.
   });
 ```
 
-To access an attribute you can call the 'get' method or use the `$`.
+To access an attribute you can call the `get` method or use the `$`.
 
 ```javascript
   var title = task.get('title');
