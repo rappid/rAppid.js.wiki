@@ -53,7 +53,7 @@ Sometime you have attributes where no changes are excepted. To make the renderin
 </div>
 ```
 
-### Using functions inside Bindings
+### Function Bindings 
 You can also access functions inside bindings. For example, think of a fullName method inside the person model, which returns the first- and lastname of the person.
 ```js
 var Person = Bindable.inherit({
