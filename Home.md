@@ -13,7 +13,7 @@ We are looking for collaborators! **Start developing with rAppid.js**. [Follow u
 * [[Setup]] a project - project structure
 * [[XAML]] write your application 
 * [[Defining classes]]
-* Define [Modules](ModuleLoader) and load them with the [[ModuleLoader]] 
+* Define [Modules](ModuleLoader) and load them with the [ModuleLoader](ModuleLoader)
 
 ## Features 
 * Dependency loading (via requirejs)
