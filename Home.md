@@ -5,8 +5,7 @@ rAppid.js is a declarative JavaScript web application for rapid web application 
 
 rAppid.js is currently under rapid development by the authors Tony Findeisen and Marcus Krejpowicz. Visit the [project home](http://rappidjs.com) see the [[Changelog]] and take a look at our [Roadmap](https://trello.com/b/KZIYvyUQ). 
 
-We are looking for collaborators! Start developing with rAppid.js. [Follow us](https://twitter.com/rappidjs), [contact us](mailto:support@rappidjs.com) and help us developing rAppid.js - the way we wan't to do it.    
-
+We are looking for collaborators! **Start developing with rAppid.js**. [Follow us](https://twitter.com/rappidjs), [contact us](mailto:support@rappidjs.com) and help us developing rAppid.js - the way we wan't to do it.    
 
 ## Table of contents
 
