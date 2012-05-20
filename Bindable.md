@@ -33,7 +33,8 @@ The `defaults` property allows you to set a hash of default attributes, which ar
         defaults: {
             completed: false,
             title: "",
-            priority: 1
+            priority: 1,
+            comments: List
         }
         ...
     });
@@ -47,6 +48,8 @@ The `defaults` property allows you to set a hash of default attributes, which ar
         ...
     });
 ```
+
+To create a new instance of a class during the creation process of the Bindable, just use a function as value for the default key. In the above example, the attribute comments will be created as new instance of [[List]].
 
 ## Setter and Getter
 Attributes should be set via the `set` method. You can call this method in several ways.
