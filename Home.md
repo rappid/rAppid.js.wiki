@@ -3,59 +3,49 @@
 
 rAppid.js is a declarative JavaScript web application for rapid web application development. It uses XML to define the structure of applications, modules, components and views and JavaScript for the business logic of the application. The XML (xaml) gets translated to javascript components during runtime which will render itself as HTML5 DOM elements. This enables a rapid development of applications.
 
-## Development
+rAppid.js is currently under rapid development by the authors Tony Findeisen and Marcus Krejpowicz. Visit the [project home](http://rappidjs.com) see the [[Changelog]] and take a look at our [Roadmap](https://trello.com/b/KZIYvyUQ). 
 
-rAppid.js is currently under rapid development. The core features and life cycles are defined, but might be modified.
-For more information and documentation of <rAppid.js /> lookup the [wiki](https://github.com/it-ony/rAppid.js/wiki).
-
-An easy todo application written with rAppid.js can be found under [http://todo.rappidjs.com](http://todo.rappidjs.com).
-For a demo of bindings and controls visit [http://demo.rappidjs.com/src/ui.html](http://demo.rappidjs.com/src/ui.html).
+We are looking for collaborators! Start developing with rAppid.js. [Follow us](https://twitter.com/rappidjs), [contact us](mailto:support@rappidjs.com) and help us developing rAppid.js - the way we wan't to do it.    
 
 
+## Table of contents
+
+* [[Installation]]
 
 ## Features 
 * Dependency loading (via requirejs)
-* Combination of XAML-Components and HTML5
-* Code behind XML
-* Model-View Binding
-* Two-Way Binding
-* Dependency Injection
-* Inline JavaScript usage in XAML
-* Virtual / Computed Attributes
+* Combination of [[XAML]]-Components and HTML5
+* [Code behind XML](Code behind)
+* Model-View [[Binding]], Two-Way [[Binding]]
+* [Virtual / Computed Attributes](Virtual Attributes)
+* Dependency [[Injection]]
+* [Inline JavaScript](Script) usage in [[XAML]]
 * Active Record Pattern for Models
 * Single Instance Model Stores
-* Datasources with Processors (RestDataSource + JSON Processor, XMLProcessor in future)
+* [Datasources](DataSource) with Processors ([[RestDataSource]] + JSON Processor, XMLProcessor in future)
 * Abstract data access layer, which will later supports MongoDb
-* i18n
+* [[i18n]]
+* [Command Line Interface](CLI)
 
 ## Installation
-The installation of rAppid.js is simple done via [npm](http://npmjs.org/).
+The installation of rAppid.js is simple done via [npm](http://npmjs.org/). For more information see [[Installation]].
 
 ```
 npm install rAppid.js -d -g
 ```
 
-## Command-line interface
-rAppid.js comes with a command-line interface to setup projects, install packages and updated modules.
-Open a terminal and type 
+## Demos
 
-```
-rappidjs
-```
+### Todo-Application
 
-to see the available commands. Type 
+A complex but simple to use Todo application, written to get listed on [http://addyosmani.github.com/todomvc/](http://addyosmani.github.com/todomvc/). See it live at [http://todo.rappidjs.com](http://todo.rappidjs.com).
 
-```
-rappidjs help <command> 
-```
+The source code licensed under MIT can be found at https://github.com/krebbl/rappidjs-todomvc
 
-to see the usage of the command.
+### Spreadshirt Shop
 
+A simple T-Shirt shop on top of the [Spreadshirt](http://spreadshirt.net) API. See the latest version at [http://shop.rappidjs.com](http://shop.rappidjs.com). To have a look at the source code visit [https://github.com/it-ony/SprdShop](https://github.com/it-ony/SprdShop)
 
-For a guided creation of an application or library project execute
-```
-rappidjs postinstall
-```
 
 ## Setup an rAppid.js application project 
 ```
