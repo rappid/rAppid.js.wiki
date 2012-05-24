@@ -15,9 +15,12 @@ Before going into the deep of DataSources some terms and concepts have to be cla
 * `Entity`: A bindable, with a schema defining the structure 
 * `Model`: An entity resource which can be loaded from, saved to and deleted from a `DataSource`
   
-Just keep the following inheritance in mind: 
+Just keep the following inheritance in mind:
+ 
 Bindable <- Entity <- Model
+
 Entity: Bindable + Schema
+
 Model: Entity + Load/Save/Delete
 
 ## DataSource classes
