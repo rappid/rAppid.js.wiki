@@ -34,7 +34,7 @@ Model: Entity + Load/Save/Delete
 ## RestDataSource
 ### Save
 
-{code}
+```
 model.save(options, callback) -> model.$context.saveModel(model, options, callback);
 processor = DataSource.getFormatProcessor('create' || 'update');
 processor.saveSubModels(model, options, cb);
@@ -50,8 +50,7 @@ payload = formatProcessor.serialize(data);
 AJAX
 
 handleCreationSuccess() || handleUpdateSuccess() || handleSaveError()
-
-{code}
+```
 
 
 Currently there are an abstract DataSource implementation and a `RestDataSource` implementation which can handle `JSON`. XML can be easily used by adding a new FormatProcessor. 
