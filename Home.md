@@ -18,7 +18,7 @@ We are looking for collaborators! **Start developing with rAppid.js**. [Follow u
 ## Features 
 * Dependency loading (via requirejs)
 * Combination of [[XAML]]-Components and HTML5
-* [Code behind XML](Code behind)
+* [[Code-Behind]]
 * Model-View [[Binding]], Two-Way [[Binding]]
 * [Virtual / Computed Attributes](Virtual Attributes)
 * Dependency [[Injection]]
@@ -28,7 +28,7 @@ We are looking for collaborators! **Start developing with rAppid.js**. [Follow u
 * [[Datasource]] with Processors ([[RestDataSource]] + JSON Processor, XMLProcessor in future)
 * Abstract data access layer, which will later supports MongoDb
 * [[i18n]]
-* [[Command Line Interface]]
+* [[Command-Line-Interface]]
 
 ## Installation
 The installation of rAppid.js is simple done via [npm](http://npmjs.org/). For more information see [[Installation]].
