@@ -28,7 +28,7 @@ We are looking for collaborators! **Start developing with rAppid.js**. [Follow u
 * [Datasources](DataSource) with Processors ([[RestDataSource]] + JSON Processor, XMLProcessor in future)
 * Abstract data access layer, which will later supports MongoDb
 * [[i18n]]
-* [Command Line Interface](CLI)
+* [Command Line Interface][CLI]
 
 ## Installation
 The installation of rAppid.js is simple done via [npm](http://npmjs.org/). For more information see [[Installation]].
