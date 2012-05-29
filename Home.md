@@ -12,7 +12,7 @@ We are looking for collaborators! **Start developing with rAppid.js**. [Follow u
 * [[Installation]]
 * Setup a [[Project]] - [project structure](wiki/Project)
 * [[XAML]] write your application 
-* [Defining classes](Define and extend a class)
+* [Defining classes](Define-and-extend-a-class)
 * Define Modules and load them with the [[ModuleLoader]]
 
 ## Features 
@@ -25,10 +25,10 @@ We are looking for collaborators! **Start developing with rAppid.js**. [Follow u
 * [Inline JavaScript](Script) usage in [[XAML]]
 * Active Record Pattern for Models
 * Single Instance Model Stores
-* [Datasources](DataSource) with Processors ([[RestDataSource]] + JSON Processor, XMLProcessor in future)
+* [[Datasource]] with Processors ([[RestDataSource]] + JSON Processor, XMLProcessor in future)
 * Abstract data access layer, which will later supports MongoDb
 * [[i18n]]
-* [Command Line Interface](CLI)
+* [[Command Line Interface]]
 
 ## Installation
 The installation of rAppid.js is simple done via [npm](http://npmjs.org/). For more information see [[Installation]].
