@@ -20,7 +20,7 @@ We are looking for collaborators! **Start developing with rAppid.js**. [Follow u
 * Combination of [[XAML]]-Components and HTML5
 * [[Code-Behind]]
 * Model-View [[Binding]], Two-Way [[Binding]]
-* [Virtual / Computed Attributes](Virtual Attributes)
+* Computed Attributs - Function Binding [[Binding]]
 * Dependency [[Injection]]
 * [Inline JavaScript](Script) usage in [[XAML]]
 * Active Record Pattern for Models
