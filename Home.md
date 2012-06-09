@@ -27,7 +27,7 @@ We are looking for collaborators! **Start developing with rAppid.js**. [Follow u
 * Single Instance Model Stores
 * [[Datasource]] with Processors ([[RestDataSource]] + JSON Processor, XMLProcessor in future)
 * Abstract data access layer, which will later supports MongoDb
-* [[i18n]]
+* [[I18n]]
 * [[Command-Line-Interface]]
 
 ## Installation
