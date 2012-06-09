@@ -3,7 +3,7 @@
 
 rAppid.js is a declarative JavaScript web application for rapid web application development. It uses XML to define the structure of applications, modules, components and views and JavaScript for the business logic of the application. The XML (xaml) gets translated to javascript components during runtime which will render itself as HTML5 DOM elements. This enables a rapid development of applications.
 
-rAppid.js is currently under rapid development by the authors Tony Findeisen and Marcus Krejpowicz. Visit the [project home](http://rappidjs.com) see the [[Changelog]] and take a look at our [Roadmap](https://trello.com/b/KZIYvyUQ). 
+rAppid.js is currently under rapid development by the authors Tony Findeisen and Marcus Krejpowicz. Visit the [project home](http://www.rappidjs.com) see the [[Changelog]] and take a look at our [Roadmap](https://trello.com/b/KZIYvyUQ). 
 
 We are looking for collaborators! **Start developing with rAppid.js**. [Follow us](https://twitter.com/rappidjs), [contact us](mailto:support@rappidjs.com) and help us developing rAppid.js - the way we wan't to do it.    
 
