@@ -23,7 +23,7 @@ define(["js/core/Bindable"], function (Bindable) {
 });
 ```
 
-The constructor of Bindable get's an hash of attributes as input parameter. These attributes are then registered on `this.$` as you can see in the `fullname()`method.
+The constructor of Bindable get's an hash of attributes as input parameter. These attributes are then registered on `this.$` as you can see in the `fullname()` method.
 
 ### Defaults
 
