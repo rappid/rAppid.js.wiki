@@ -19,8 +19,7 @@ We are looking for collaborators! **Start developing with rAppid.js**. [Follow u
 * Dependency loading (via requirejs)
 * Combination of [[XAML]]-Components and HTML5
 * [[Code-Behind]]
-* Model-View [[Binding]], Two-Way [[Binding]]
-* Computed Attributs - Function Binding [[Binding]]
+* Model-View / View-Model [[Bindings]]
 * Dependency [[Injection]]
 * [Inline JavaScript](Script) usage in [[XAML]]
 * Active Record Pattern for Models
