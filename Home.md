@@ -37,14 +37,6 @@ The installation of rAppid.js is simple done via [npm](http://npmjs.org/). For m
 npm install rAppid.js -d -g
 ```
 
-## Demos
-
-### Todo-Application
-
-A complex but simple to use Todo application, written to get listed on [http://addyosmani.github.com/todomvc/](http://addyosmani.github.com/todomvc/). See it live at [http://todo.rappidjs.com](http://todo.rappidjs.com).
-
-The source code licensed under MIT can be found at https://github.com/krebbl/rappidjs-todomvc
-
 ### Spreadshirt Shop
 
 A simple T-Shirt shop on top of the [Spreadshirt](http://spreadshirt.net) API. See the latest version at [http://shop.rappidjs.com](http://shop.rappidjs.com). To have a look at the source code visit [https://github.com/it-ony/SprdShop](https://github.com/it-ony/SprdShop)
