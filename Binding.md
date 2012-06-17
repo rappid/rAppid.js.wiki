@@ -93,7 +93,7 @@ If you are using a binding as parameter every change of the binding will trigger
 
 ## Binding Types
 
-**rAppid:js** provides three different kinds of bindings.
+**rAppid.js** provides three different kinds of bindings.
 
 ### One-Way Bindings
 
