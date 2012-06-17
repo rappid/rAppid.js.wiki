@@ -1,3 +1,5 @@
+# ModuleLoader
+
 The ```ModuleLoader``` is a UIComponent from the package ```js.core``` which loads independent parts of the application - called modules - at runtime into its views. The load action can be triggered either by a defined routed or invoked manually.
 
 The following XAML shows the declaration of an application containing a router with the ```cid="router"``` and a ModuleLoader which binds its router attribute to those.

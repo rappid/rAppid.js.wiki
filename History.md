@@ -1,3 +1,5 @@
+# History
+
 The history is a bindable component, which manages the navigation in the browser and on the node server.
 
 In rAppid.js an application exists of one html page `index.html` which bootstraps the application and render it to the body of the document. After the initial rendering the document is modified with Javascript and without a page refresh.

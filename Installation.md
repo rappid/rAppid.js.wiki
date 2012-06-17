@@ -1,4 +1,6 @@
-rAppid.js can be installed using [npm](http://npmjs.org/) - a node package manager - or by forking the github repository. 
+# Installation
+
+rAppid.js can be installed using [npm](http://npmjs.org/) - a node package manager - or by forking the github repository.
 
 ## Installation using npm
 

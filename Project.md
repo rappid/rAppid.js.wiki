@@ -1,3 +1,5 @@
+# Project
+
 There are two types of rAppid.js projects which can be created:
 * Application - rAppid.js application using libraries
 * Library - library which can be used in applications
