@@ -1,3 +1,5 @@
+# Bindable
+
 Bindables are the base classes of every Component, Model and List. A Bindable can be seen as an attribute container, which encapsulates all logic for triggering events on attribute changes.
 If you define your own Model or Component, you are always dealing with a Bindable. Therefor it is important, to know what you can do with Bindables. A simple class which inherits from Bindable could look like this: 
 
