@@ -31,9 +31,9 @@ The following project structure will be created from the command.
     /app               |        application root
         App.xml        |        application main class
         AppClass.js    |        application code behind
-        /entity        |            entities goes here (ns: app.entity.*)
+        /entity        |            entities go here (ns: app.entity.*)
         /locale        |            i18n files
-        /model         |            models goes here (ns: app.model.*)
+        /model         |            models go here (ns: app.model.*)
         /module        |            modules (ns: app.module.*)
         /view          |            views (ns: app.view.*)
     config.json        |    configuration
