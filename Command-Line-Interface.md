@@ -16,6 +16,7 @@ If you haven't installed rAppid.js using npm and want to use the command-line in
 node your/path/to/rAppid.js/bin/rappidjs
 ```
 
+
 ## Commands
 
 The list of available commands is shown you just execute `rappidjs`.
