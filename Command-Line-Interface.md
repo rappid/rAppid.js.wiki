@@ -47,8 +47,8 @@ rappidjs help <command>
 
 ### create
 ```
-	rappidjs create lib <libName> [<dir>] - Creates a rappidjs lib directory structure
-	rappidjs create app <AppName> [<dir>] - Creates empty rappidjs application
+rappidjs create lib <libName> [<dir>] - Creates a rappidjs lib directory structure
+rappidjs create app <AppName> [<dir>] - Creates empty rappidjs application
 ```
 
 ### config
@@ -69,7 +69,7 @@ rappidjs install <pkg>
 rappidjs install <pkg>@<version>
 rappidjs install <pkg> <version>
 rappidjs install <pkg> <version> <dir>
-Installs rAppidjs dependencies from ./package.json.
+	Installs rAppidjs dependencies from ./package.json.
 ```
 
 ### interactive
