@@ -39,4 +39,41 @@ For command usage: rappidjs help <command>
 
 Each command comes with an argument list and description, which is shown by using the help command
 
-```rappidjs help <command>```
+```
+rappidjs help <command>
+```
+
+## Commands
+
+### create
+```
+	rappidjs create lib <libName> [<dir>] - Creates a rappidjs lib directory structure
+	rappidjs create app <AppName> [<dir>] - Creates empty rappidjs application
+```
+
+### config
+```
+rappidjs config [file:=config.json]
+	creates or update the given config.json file to incluce all xaml classes
+```
+
+### init
+```
+rappidjs init <dir>
+	Links all dependencies in the project dir
+```
+
+### install
+```
+rappidjs install <pkg>
+rappidjs install <pkg>@<version>
+rappidjs install <pkg> <version>
+rappidjs install <pkg> <version> <dir>
+Installs rAppidjs dependencies from ./package.json.
+```
+
+### interactive
+```
+rappidjs interactive
+	user interactive installation helper
+```
