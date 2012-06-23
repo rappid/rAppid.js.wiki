@@ -23,7 +23,7 @@ A named instances can be added at runtime using the following code.
 
 ```
 var myInstance = new MyClass();
-this.$systemManager.$injection.addInstance("globalName", myInstance);
+this.$stage.$injection.addInstance("globalName", myInstance);
 ```
 
 ## Require injection
