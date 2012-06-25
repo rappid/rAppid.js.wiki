@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+* Bootstrap applications with one line
+* SystemManager is now Stage
+* Added WindowManager which supports modal dialogs
+* fixed component creation at runtime
+
 ## 0.2.9
 
 * injectable MessageBus
