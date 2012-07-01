@@ -18,7 +18,7 @@ We are looking for collaborators! **Start developing with rAppid.js**. [Follow u
 ## Features 
 * Dependency loading (via requirejs)
 * Combination of [[XAML]]-Components and HTML5
-* [[Code-Behind]]
+* Code-Behind
 * Model-View / View-Model [[Bindings]]
 * Dependency [[Injection]]
 * [Inline JavaScript](Script) usage in [[XAML]]
