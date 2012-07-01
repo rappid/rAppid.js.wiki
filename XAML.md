@@ -25,6 +25,8 @@ Each element of an xml document consists of a `namespaceUri` and a `localName` d
 
 ## Usage in rAppid:js
 
+XAML is the declarative way to describe a view. Defining a view with XAML creates a class!
+
 Because rAppid:js is a Javascript Web MVC Framework the Views are defined in XHTML. The default namespace uri for every view component must be `http://www.w3.org/1999/xhtml` to allow the usage of all HTML5 elements.
 
 ### Code- behind
@@ -51,4 +53,24 @@ The root element of the `App.xml` defines the default namespace `http://www.w3.o
 
 The prefix `js` maps to the namespace uri `js.core` which stands for the directory `js/core` inside the public folder. The prefix `app` maps to the namespace uri `app` which stands for the directory `app` where all you application code should be located.
 
-#### Relation between View and Code-behind 
+#### Relation between View and Code-Behind 
+
+As described above, the `App.xml` has the `AppClass.js` as Code-Behind file. How are the related?
+Each XAML defines a class where the full qualified name of the class is the path to the .xml file from the project public directory.
+
+**Important! You really need to keep this in mind**
+* **XAML defines a class!**
+* **The full qualified name of the class is the path to the .xml file**
+* **Each XAML class inherits from a base class**
+
+Each XAML class inherits from a base class. The base class is determinated by the full qualified element name of the root tag. In the above example this means:
+
+* the full qualified element name of the root node is `app.AppClass`, because
+    * the prefix `app` maps to the namespace uri **app** 
+    * and the local name is **AppClass**
+* our XAML class `app.App` inherit from `app.AppClass`
+* all methods and variables from `app.AppClass` will be known in `app.App`
+
+That's code behind! 
+With this technic you could also write different views e.g. for browser and mobile devises with the same code-behind file which is the `Controller` of the application.
+
