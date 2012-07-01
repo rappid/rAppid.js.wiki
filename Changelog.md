@@ -6,6 +6,7 @@
 * SystemManager is now Stage
 * Added WindowManager which supports modal dialogs
 * fixed component creation at runtime
+* support for hash redirects
 
 ## 0.2.9
 
