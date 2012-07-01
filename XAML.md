@@ -53,7 +53,7 @@ The root element of the `App.xml` defines the default namespace `http://www.w3.o
 
 The prefix `js` maps to the namespace uri `js.core` which stands for the directory `js/core` inside the public folder. The prefix `app` maps to the namespace uri `app` which stands for the directory `app` where all you application code should be located.
 
-#### Relation between View and Code-Behind 
+### Relation between View and Code-Behind 
 
 As described above, the `App.xml` has the `AppClass.js` as Code-Behind file. How are the related?
 Each XAML defines a class where the full qualified name of the class is the path to the .xml file from the project public directory.
@@ -74,3 +74,41 @@ Each XAML class inherits from a base class. The base class is determinated by th
 That's code behind! 
 With this technic you could also write different views e.g. for browser and mobile devises with the same code-behind file which is the `Controller` of the application.
 
+## Example
+
+The example is based on the simple ToDo application which can be found at http://www.rappidjs.com. 
+
+```
+<?xml version="1.0"?>
+<app:AppClass xmlns="http://www.w3.org/1999/xhtml"
+              xmlns:js="js.core" xmlns:ui="js.ui" xmlns:app="example.todo">
+    <h2>Todo</h2>
+
+
+    <ui:ListView items="{todoList}" itemKey="todo" class="unstyled">
+        <js:Template name="item">
+            <label class="checkbox">
+                <input type="checkbox" checked="{{$todo.completed}}"/>
+                <span class="{$todo.status()}">{$todo.title}</span>
+            </label>
+        </js:Template>
+    </ui:ListView>
+
+</app:AppClass>
+```
+
+The App.xml inherits from the code-behind file is located at public/example/todo/AppClass.js, because the prefix `app` of the root node maps to `example.todo` and the local name is `AppClass`. 
+
+The `ui:ListView` element will map to `js/ui/ListView.js` and the `js:Template` to `js/core/Template.js`.
+
+The h2, label and span tag used in the view are inside the `http://www.w3.org/1999/xhtml` namespace and will be mapped to `js.html.HtmlElement`. The input element would map to `js.html.
+
+WTF and why?
+
+### Namespace and RewriteMap
+
+In rAppid.js we introduced a `RewriteMap` which will map namespace uris to an uri, which can resolved inside the public directory of the application. In addition there is a `RewriteMap` mapping some full qualified elements to different classes e.g. the `js.html.HtmlElement`. 
+
+Theses mechanismen allows to use tags which haven't any special implementation to map to a generic implementation, like the HtmlElement. In addition it allows to implement some special logic e.g. for the Input element, which doesn't allow `Bindings` by default. 
+
+The same technic is used for SVG, which maps to js.svg.SvgElement.
