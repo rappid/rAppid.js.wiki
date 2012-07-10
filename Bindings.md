@@ -8,7 +8,7 @@ Bindings are used to keep the view and model in sync. They can be created via co
 </div>
 ```
 
-The first variable of a declarative binding must be defined in the initialization process of the component. This could be **initialize** method or in the **defaults** properties. Otherwise rAppid.js won't find the binding scope. For the mentioned example, the **initialize** method looks like this: 
+The first variable of a declarative binding must be defined in the initialization process of the component. For example in the **initialize** method or in the **defaults** properties. Otherwise **rAppid.js** won't find the binding scope. For the mentioned example, the **initialize** method looks like this: 
 ```javascript
 // initialize function in script tag
 initialize: function(){
@@ -48,7 +48,7 @@ To access the attributes of person, the binding can be written as follows:
 Binding paths always point to the correct property. Every change of an attribute along the path will cause a refresh of the path. For example, if the _address_ attribute of the person changes the _city_ changes also. The same happens, if the _person_ itself is changed. If the path doesn't exist, NULL will be returned.
 
 ### Function Bindings 
-You can also access functions inside binding paths. For example, let's take a **fullName** method inside the person model, which returns the first- and lastname of the person.
+You can also access functions inside binding paths. For example, there is a **fullName** method inside the person model, which returns the first- and lastname of the person.
 ```js
 var Person = Bindable.inherit({
    fullName: function(){
@@ -56,7 +56,7 @@ var Person = Bindable.inherit({
    }.onChange('firstname','lastname')
 });
 ```
-The function can be accessed simple like this:
+The function can be simply accessed like this:
 ```html
 <div>
 {person.fullName()}
