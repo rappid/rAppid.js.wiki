@@ -14,7 +14,7 @@ An example of a custom view component with a layout is the Checkbox component:
 </ui:CheckboxClass>
 ```
 
-All logic of a view component like rendering special attributes or handle DOM events can be written in the script tag of the XML file or in a code behind file (see [XAML]). 
+All logic of a view component like rendering special attributes or handle DOM events can be written in the script tag of the XML file or in a code behind file (see [[XAML]]). 
 
 Since rAppid.js is a component based framework,  every other component can be used inside a custom component. This makes the code highly reusable. 
 
