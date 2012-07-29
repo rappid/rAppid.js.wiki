@@ -173,7 +173,7 @@ In the XAML file a handler can be registered by adding the `onremove` attribute:
 <ui:ItemView onremove="_onRemoveHandler" item="{item}"/>
 ```
 
-So every time the button is clicked, the component triggers the `on:remove` event, which wil be handled by the `_onRemoveHandler` method.
+So every time the button is clicked, the component triggers the `on:remove` event, which will be handled by the `_onRemoveHandler` method.
 
 ```javascript
    _onRemoveHandler: function (e) {
