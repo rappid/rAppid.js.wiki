@@ -180,5 +180,5 @@ So every time the button is clicked, the component triggers the `on:remove` even
      var item = e.$, self = this;
      // REMOVE THE ITEM
    }
-``
+```
  
