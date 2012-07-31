@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.2
+
+* Simplify usage of Template and Content
+* Implemented .clone() and .sync() for Bindable and List
+* New components
+    VirtualItemsView
+    DataGrid
+    TileList
+    Checkbox
+    Radio
+    Field
+* Fixed some minor issues in bindings
+* support for not() in bindings
+* Added Nodejs >= 0.8 support
+* Added TypeResolver for polymorphic associations in schema 
+* Implemented a head manager
+
 ## 0.3.0
 
 * Bootstrap applications with one line
