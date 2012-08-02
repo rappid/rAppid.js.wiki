@@ -1,3 +1,5 @@
+# Creating Custom View Components
+
 Before you start creating your own components, please have a look at the [[XAML]] section.
  
 Custom view components can be defined either in XML or in Javascript. Components which have an inner layout should be defined in XML to make them more readable. Every View Component, which uses Placeholders and has a inner layout should inherit from `js.ui.View`. If there is no layout needed, the component can also inherit from `js.html.HTMLElement` or, if it's not an HTML element (e.g. SVG), from `js.core.DomElement`.     
