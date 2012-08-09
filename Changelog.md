@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.3
+
+* fixed .clone() method to create new cloned instance -> new inherit.js version
+* removed unused UIComponents class
+* refactored content.ref into content.name
+* simplified Dialog, ESC & Enterkey for Dialog
+* added RadioGroup
+* Simplified usage of Field in combination with input elements, eg. field:Text, field:Password, field:RadioGroup
+* fixed Binding initialization
+* added Entity (server side) validation
+* Implemented key handling and selection handling in VirtualItemsView -> DataGrid + TileList
+* Updated rappidjs.com
+* Fixed a lot of minor bugs
+
 ## 0.3.2
 
 * Simplify usage of Template and Content
