@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.4
+* added "build" command to create packaged and optimized builds
+* added "exclude" option for clone method
+* added linked sources to lib folder
+* added enabled attribute for input elements
+* added scrollToIndex attribute for VirtualItemsView
+* invisible elements are now removed from the DOM (no "hide" class needed anymore)
+* fixed tab handling for iOS browsers
+* fixed syntax issues of older iOS browsers
+
+
 ## 0.3.3
 
 * fixed .clone() method to create new cloned instance -> new inherit.js version
