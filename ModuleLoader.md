@@ -6,7 +6,7 @@ The following XAML shows the declaration of an application containing a router w
 
 ## Configure modules
 
-The ModuleLoader defines two modules with the ```js.conf.Module``` tag which references a ```moduleClass``` by it's full qualified name. The route attribute is transformed into a new route which triggers the loading of the module.
+The ModuleLoader defines two modules with the ```js.conf.ModuleConfiguration``` tag which references a ```moduleClass``` by it's full qualified name. The route attribute is transformed into a new route which triggers the loading of the module.
 
 ## ContentPlaceHolder
 
@@ -21,8 +21,8 @@ Because the ModuleLoader is an ```UIComponent``` it can contain visual component
         
     <js:ModuleLoader router="{router}">
 
-        <conf:Module name="articles" moduleClass="app.module.Articles" route="^articles.*$"/>
-        <conf:Module name="details" moduleClass="app.module.Detail" route="^article\/(\d+)$"/>
+        <conf:ModuleConfiguration name="articles" moduleClass="app.module.Articles" route="^articles.*$"/>
+        <conf:ModuleConfiguration name="details" moduleClass="app.module.Detail" route="^article\/(\d+)$"/>
 
         <header>
              <a href="#" id="logo" />
@@ -49,8 +49,8 @@ By convention modules will be defined in the ```app/module``` directory with XAM
                       xmlns:js="js.core" xmlns:ui="js.ui" xmlns:conf="js.conf">
 
     <js:Router>
-        <conf:Route name="deeplink" route="^articles\/page\/(\d+)?$" onexec="showPage"/>
-        <conf:Route name="default" route="^articles$" onexec="defaultRoute"/>
+        <conf:RouteConfiguration name="deeplink" route="^articles\/page\/(\d+)?$" onexec="showPage"/>
+        <conf:RouteConfiguration name="default" route="^articles$" onexec="defaultRoute"/>
     </js:Router>
 
     <js:Content name="nav">
