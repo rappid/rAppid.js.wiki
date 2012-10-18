@@ -15,7 +15,7 @@ For installing npm visit http://npmjs.org/. Npm is now shipped with node, downlo
 To install rAppid.js open a command-line as privileged user and type: 
 
 ```
-npm -d -g rAppid.js
+npm install rAppid.js -d -g
 ```
 
 The option `-d` will install all required dependencies. The option `-g` will install rAppid.js in the global npm directory and register the `rappidjs` command in your system `PATH`. 
@@ -36,4 +36,3 @@ Creating symlinks under Windows using node required administrative privileges. S
 
 // TODO: document this! 
 If the installation using npm isn't possible, [contact us](mailto:support@rappidjs.com). 
-
