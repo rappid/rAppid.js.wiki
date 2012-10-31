@@ -22,6 +22,8 @@ The option `-d` will install all required dependencies. The option `-g` will ins
 
 ### Installation notice
 
+rAppid.js has many dependencies, but most of them are optional and not necessary to run and develop RIA applications. These dependencies are required for some rappidjs commands or to run a rappidjs server.
+
 #### Mac OS & *nix
 
 Because the npm option `-g` will install rAppid.js in the global npm directory, make sure you run the install command with `sudo` or as `root`.  
