@@ -22,7 +22,7 @@ rAppid.js is under rapid development by the authors Tony Findeisen and Marcus Kr
 
 ## Features 
 * Combination of [[XAML]]-Components and HTML5
-* Model-View / View-Model [[Bindings]]
+* Model-View / View-Model [[Bindings]], [[List]]
 * Dependency loading (via requirejs)
 * Code-Behind
 * Dependency [[Injection]]
