@@ -1,4 +1,4 @@
-# rAppid.js - the way you want to do it.
+# rAppid.js - the declarative Rich Internet Application Javascript MVC Framework.
 ## Introduction
 
 rAppid.js is a declarative JavaScript web application for rapid web application development. It uses XML to define the structure of applications, modules, components, views and JavaScript for the business logic of the application. The XML (XAML) gets translated to javascript components during runtime which will render itself as HTML5 DOM elements. This enables a rapid development of applications.
