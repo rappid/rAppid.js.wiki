@@ -24,6 +24,7 @@ The list of available commands is shown you just execute `rappidjs`.
 ```
 rappidjs <command>
 Commands:
+   build
    config
    create
    export
@@ -33,6 +34,7 @@ Commands:
    interactive
    optimize
    postinstall
+   server
 
 For command usage: rappidjs help <command>
 ```
