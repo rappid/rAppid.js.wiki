@@ -15,21 +15,29 @@ rAppid.js is under rapid development by the authors Tony Findeisen and Marcus Kr
 * Setup a [[Project]] - Project structure
 * [[XAML]] write your application 
 * Defining a [[Class]]
-* Define Modules and load them with the [[ModuleLoader]]
 * [[Creating Custom View Components]] 
+* Define Modules and load them with the [[ModuleLoader]]
+* [[Optimize]] and deploy your application
+* Create the [[Server]] side 
 
 ## Features 
-* Dependency loading (via requirejs)
 * Combination of [[XAML]]-Components and HTML5
-* Code-Behind
 * Model-View / View-Model [[Bindings]]
+* Dependency loading (via requirejs)
+* Code-Behind
 * Dependency [[Injection]]
 * [Inline JavaScript](Script) usage in [[XAML]]
-* Active Record Pattern for Models
-* Single Instance Model Stores
+* Active Record Pattern for Models / Single Instance Model Stores
 * [[Datasource]] with Processors ([[RestDataSource]] + JSON Processor, XMLProcessor in future)
 * Abstract data access layer, which will later supports MongoDb
 * [[I18n]]
+* [[Command-Line-Interface]]
+* Search engine friendly [Node-Rendering]
+* [[History]] and Router
+* [[Events]] & lazy event binding
+* [[MessageBus]]
+* [[DataView]] transforming input data lists (PagedDataView, FilterDataView)
+* [[Window-Manager]]
 * [[Command-Line-Interface]]
 
 ## Installation
@@ -38,7 +46,6 @@ The installation of rAppid.js is simple done via [npm](http://npmjs.org/). For m
 ```
 npm install rAppid.js -d -g
 ```
-
 
 ## Setup an rAppid.js application project 
 ```
