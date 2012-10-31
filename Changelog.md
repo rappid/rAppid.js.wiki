@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.4.1
+
+* rappidjs server command
+    * end points
+    * handlers
+    * filters
+    * request pipeline modus
+    * ServerSessions
+    * CookieManager
+    * MongoDataSource
+* rappidjs build command now optimizes the config.json file
+* added createQueryCollection for Collections
+* LocalStorage as DataSource
+* Each DataSource now have a DataSourceConfiguration
+* Rewritten DataSource Context creation
+* KeyPath for comparison in ItemsView
+* Model Validators
+* noCache Option for Model.fetch
+* Extended schema for Models
+* Device specific classes on stage 
+* field:Textarea
+* Date formatting in i18n with moment.js
+* Relative linking of rappidjs modules
+* Coping from global installed rappidjs during creation of new project
+* States for ModuleLoader
+* fixed optimizing of XAML 
+* fixed input type="number"
+* clear of rendered children
+* Rendering in VirtualItemsView (DataGrid, TileList)
+* fixed History and Navigation
+* Model.delete
+* Corrected default i18n path
+* Bindings
+* removed Alias option for anonym models for RestDataSource
+* itemKey and itemIndex of ItemsView and SelectionView no longer use the $ prefix 
+* all configuration classes were renamed to *Configuration 
+* added DataSourceConfiguration and ResourceConfiguration 
+* the "plugins" folder was renamed to "plugin" 
+* $schema was renamed to schema 
+* $classAttributes are now only used for components below js.ui.View 
+* added $domAttributes for js.ui.View to whitelist attributes which should be rendered directly -> defaults are id, style, class
+
 ## 0.3.4
 * added "build" command to create packaged and optimized builds
 * added "exclude" option for clone method
