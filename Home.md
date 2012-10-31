@@ -22,7 +22,7 @@ rAppid.js is under rapid development by the authors Tony Findeisen and Marcus Kr
 
 ## Features 
 * Combination of [[XAML]]-Components and HTML5
-* Model-View / View-Model [[Bindings]], [[List]]
+* Model-View / View-Model [[Bindings]]
 * Dependency loading (via requirejs)
 * Code-Behind
 * Dependency [[Injection]]
@@ -39,6 +39,7 @@ rAppid.js is under rapid development by the authors Tony Findeisen and Marcus Kr
 * [[DataView]] transforming input data lists (PagedDataView, FilterDataView)
 * [[Window-Manager]]
 * [[Command-Line-Interface]]
+* [[Collection]]s and [[List]]s
 
 ## Installation
 The installation of rAppid.js is simple done via [npm](http://npmjs.org/). For more information see [[Installation]].
