@@ -1,6 +1,6 @@
 # Bindings
 
-Bindings are used to keep the view and model in sync. They can be created via code or declarative in XML. For example:
+Bindings are used to keep the view and model ([[Bindable]]) in sync. They can be created via code or declarative in XML. For example:
 
 ```html
 <div class="{containerClass}">
