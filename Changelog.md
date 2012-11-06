@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.2
+
+* fixed rappidjs create app command
+* added sorting
+* upgraded to the latest version of inherit.js
+* set constructor.name for xaml classes
+* fixed a history callback invokation bug, and show start errors 
+* introduced ModuleLoader.isModuleActive
+* added schema validator
+* added auto generated value support
+* read payload for REST PUT and POST, if the server supports it
+* fixed multiple end calls in rappidjs server
+* start server session
+
+
+
 ## 0.4.1
 
 * rappidjs server command
