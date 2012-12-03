@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.5.0
+
+* render css styles by setting them as attribute
+* simplified custom components, no need for classAttributes anymore
+* fixed error bindings
+* fixed rendering of styles
+* advanced select component
+* i18n.ts to search translation within special area
+* IE7, IE8 compatibility
+* GarbageCollection for IE
+* useSafeHttpMethods for RestDataSource
+* removed collectionClassName as datasource configuration
+* ProgressBar component
+* support uploading of FormData
+* ajax hooks
+* added SortCollection cache
+* fixed cloning of objects
+* fixed missing default variables for TabView
+* added schema caching
+* sort handling
+* invalidate page cache 
+
+### CLI
+
+* extend build command to build versions in version directories
+
+### Server 
+
+* implemented authentication
+* fixed schema validation
+* enum validator
+* REST-API: referenced models, href's for referenced models
+* baseUri for request
+* Spdy-EndPoint
+* simplified DataSourceSwitchHandler
+* fixed ExceptionHandler
+* fixed writeHead
+* simplified and stabilized MongoDataSource
+ 
+
 ## 0.4.2
 
 * fixed rappidjs create app command
