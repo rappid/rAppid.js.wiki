@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.5.1
+
+* added ScrollDirection to VirtualItemsView
+* support auto calculated values for TileList (rows, cols, itemWidth, itemHeight)
+* fixed add to DOM event
+* introduced * event type to handle all events 
+* added smart syntax to add event listeners to items of a List
+* improved Binding evaluation
+* composing of Entity attributes by schema definition
+* added ExternalInterface - provide an interface for the outside world
+* introduced InterCommunicationBus to communicate between different rAppid.js applications 
+* better SVG support
+* use same dependent object cache for all Entities of a Model
+* href parsing for DataSource Context determination
+* fixed TestRunner for new requirejs version
+* moved contextModel from RestDataSource.Context into DataSource.Context
+* fixed tagName attribute
+* added support for Function-Binding-Inheritance e.g. ().onChange("size()")
+* introduced extension library 
+* fixed schema inheritance
+* added support for Entity references inside a Model
+* fixed composing of Entities
+* extended .clone() support
+* added support for null parameter in function binding
+
+### Server
+
+* automatic href creation
+* fixed context determination for Collections
+
 ## 0.5.0
 
 * render css styles by setting them as attribute
