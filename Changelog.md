@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.5.2
+
+* updated to latest flow.js version
+* added DataPicker 
+* closable property for dialog
+* added xaml notation for event handlers
+* added globalToLocal and LocalToGlobal method
+* introduced query.js with MongoQueryMapper implementation 
+* fixed build command, added removeSpaces option 
+* introduced ArrayExecuter
+* refactored List, Collection
+* load module by name
+* fixed context determination for collection parsing
+* added support for internal cid's, excluded them from being rendered
+* environments
+* fixed scope problem for ExternalInterface, added return
+* fixed many tiny bugs in SelectionView
+* fixed '*' event in List
+* added timing variables to track bootstrapping of applications
+* added os and browser classes to stage
+* added svg font manager
+* fixed template creation with cloneNode
+* added support for classes in tabs
+* selection via selectedTab for TabView
+
+### CLI
+
+* added web test environment based on webdriver with https://github.com/admc/wd and mocha 
+* added `rappidjs webtest` command 
+
 ## 0.5.1
 
 * added ScrollDirection to VirtualItemsView
