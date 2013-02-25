@@ -2,7 +2,10 @@
 
 Injection is a powerful feature where you require objects from a specified type and get them. This allows to work with different implementations for the browser, node or in test caces and replaces the static methods `MyClass.createInstance()`, because those wouldn't work on node*. 
 
-*Injection is currently available only for `Component`s and must be declared inside your application. External injection will be available soon.*
+~~*Injection is currently available only for `Component`s and must be declared inside your application.~~ 
+External injection will be available soon.*
+
+Injection is available by default for all `Component`s and for `Bindable`s that are setup on the `Bus`
 
 ## Setup injection in your application
 
@@ -51,5 +54,9 @@ define(['js/core/Module', 'js/data/DataSource'], function(Module, DataSource) {
 });
 ```
 
-
 \* Of cause would static methods work on node, but these class methods are shared by all application instances rendered parallel on node. 
+
+## Injection for Models
+
+The application global scope is the `Stage`. It's available by default for all `Component`s created with XAML or with the `createComponent` method. To make `Injection` available for `Bindable`s theses instances must be setup via the `Bus` either from an component or from a bindable that is already setup.  
+
