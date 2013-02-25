@@ -56,7 +56,65 @@ define(['js/core/Module', 'js/data/DataSource'], function(Module, DataSource) {
 
 \* Of cause would static methods work on node, but these class methods are shared by all application instances rendered parallel on node. 
 
-## Injection for Models
+## Injection for Bindables
 
 The application global scope is the `Stage`. It's available by default for all `Component`s created with XAML or with the `createComponent` method. To make `Injection` available for `Bindable`s theses instances must be setup via the `Bus` either from an component or from a bindable that is already setup.  
+
+For example image the following specific Bindable
+
+```
+define(["js/core/Bindable", "js/core/Bus", "js/core/I18n"], function(Bindable, Bus, I18n) {
+
+    return Bindable.inherit("app.MyBindable", {
+
+        inject: {
+            bus: Bus,
+            i18n: I18n
+        },
+
+        _postConstruct: function() {
+            // injection completed -> stage available
+        },
+
+        _preDestroy: function() {
+            // before stage & injected types removed
+        }
+
+    });
+});
+```
+
+For example the following app declared the injection.
+```
+<app:MyApp xmlns:js="js.core" xmlns:app="app">
+    <js:Injection>
+         <js:I18n locale="en_EN" cid="myI18n"/>
+    </js:Injection>
+</app:MyApp>
+```
+
+The code behind file of the application.
+```
+define(["js/core/Application", "js/core/Bus", "app/MyBindable"], function(Application, Bus, MyBindable) {
+    return Application("app.MyApp", {
+
+         inject: {
+              bus: Bus // make the bus available as this.$.bus
+         },
+
+         start: function() {
+
+              var b = new MyBindable();
+              console.log(b.$.i18n); // undefined
+
+              this.$.bus.setUp(b);
+              console.log(b.$.i18n, b.$.18n === this.$.myI18n); // i18n from application, true
+
+              this.callBase();
+         }
+
+    });
+});
+```
+
 
