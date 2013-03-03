@@ -4,7 +4,7 @@ There are two types of rAppid.js projects which can be created:
 * Application - rAppid.js application using libraries
 * Library - library which can be used in applications
 
-The difference between these projects types is that an application project defines a public folder holding an application which can be run. An library project isn't runnable and defines classes and components which can be used from an application project. 
+The difference between these projects types is that an application project defines a public folder holding an application which can be run. A library project isn't runnable and defines classes and components which can be used from an application project. 
 
 ## Application project
 
