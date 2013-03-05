@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.3
+
+* update to latest query.js version
+* optimize require.js during the build command
+* fixed binding initialization
+* load external svg font asynchron 
+* injection support for `Bindable`
+* introduced browser object 
+* introduced pointer events
+* Color picker
+* fixed Binding initialization for multiple bindings on the same object with two-way-binding
+* pass xhr object within the error object in `RestDataSource``
+* allow functions as injection instance
+* moved renderSelected to `DomElement``
+* removed copying of node_modules folder within `rappidjs create app` command
+
 ## 0.5.2
 
 * updated to latest flow.js version
