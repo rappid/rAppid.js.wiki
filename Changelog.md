@@ -13,6 +13,8 @@
 * polyfill for window.getComputedStyled
 * fixed handling of white spaces in IE
 
+### Server
+
 * fixed node rendering for duplicate url parameter
 
 ## 0.5.3
