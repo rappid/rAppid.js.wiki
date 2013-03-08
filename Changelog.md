@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.4
+
+* removed dependency to libxml and jsdom. Replaced with xmldom
+* introduced pointer events
+* annotated Bus event handlers for `Bindable`
+* fixed initial _commit_field invokation
+* fixed unbinding of nested events
+* fixed invokation order in destroy phase
+* fixed rendering of selectedItems
+* link instead of clone injected attributes during clone phase
+* polyfill for window.getComputedStyled
+* fixed handling of white spaces in IE
+
+* fixed node rendering for duplicate url parameter
+
 ## 0.5.3
 
 * update to latest query.js version
