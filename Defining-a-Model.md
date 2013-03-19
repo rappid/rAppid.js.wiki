@@ -1,7 +1,6 @@
-
 This page explains how to define the schema of a model and specify validators. ( **Note** : The same techniques can be used for defining entities.) 
 
-An example model definition for a person can look like this: 
+An example model definition for a person looks like this: 
 
 ```js
 define(["js/data/Model", "js/data/validator/EmailValidator"], function(Model, EmailValidator){
