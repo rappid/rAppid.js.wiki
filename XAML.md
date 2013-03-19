@@ -39,7 +39,7 @@ rappidjs create app App /path/of/my/application/root
 
 you'll find an `App.xml` and an `AppClass.js` inside the public directory of your application root (see [[Project]]). The `App.xml` is the main application XAML and the the `AppClass.js` the corresponding code behind file.
 
-```
+```html
 <?xml version="1.0"?>
 <app:AppClass xmlns="http://www.w3.org/1999/xhtml"
                xmlns:js="js.core" xmlns:ui="js.ui" xmlns:app="app">
@@ -78,7 +78,7 @@ With this technic you could also write different views e.g. for browser and mobi
 
 The example is based on the simple ToDo application which can be found at http://www.rappidjs.com. 
 
-```
+```html
 <?xml version="1.0"?>
 <app:AppClass xmlns="http://www.w3.org/1999/xhtml"
               xmlns:js="js.core" xmlns:ui="js.ui" xmlns:app="example.todo">
