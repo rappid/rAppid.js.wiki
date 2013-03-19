@@ -10,7 +10,7 @@ Using the data source should be transparent to the developer, so that he can rep
 
 ## Concepts
 
-Before going into the deep of DataSources some terms and concepts have to be clarified.
+Before going into the depth of DataSources some terms and concepts have to be clarified.
 
 * `DataSource`: store and retrieve data
 * `[[Bindable]]`: A thing which can be bound to components triggering events on data change
@@ -24,6 +24,9 @@ Bindable <-- Entity <-- Model
 Entity: Bindable + Schema
 Model: Entity + Load/Save/Delete
 ```
+
+## Working with Models
+
 
 ## DataSource classes
 
