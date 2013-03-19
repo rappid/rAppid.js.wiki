@@ -85,11 +85,15 @@ You can also pass parameters to a function binding. The following types are allo
 * Numbers: `123` `-123`
 * Floats: `1.23`  `-1.23` 
 * Booleans: `true` `false`
-* Bindings like `{a.b.c.d()}`
-* Static Bindings like `${a.b.c()}`
+* Bindings like `a.b.c.d()`
 
-If you are using a binding as parameter every change of the binding will trigger the function and so the parent binding. See I18n section for examples.
+If you are using a binding as parameter every change of the binding will trigger the function and so the parent binding. I18n is a a good example where parameters are used:
 
+```html
+<div>
+{i18n.translate('dialog.title',person.name)}
+</div>
+```
 
 ## Binding Types
 
@@ -117,3 +121,25 @@ Two-Way bindings are mostly used to propagate changes of view attributes back to
 When the user types something in the input element, the changed value is propagated to the defined attribute of the person model.
 
 **Note:** This works only if all bindable attributes along the path are set. In this case _person_ and _person.address_
+
+For Two-Way bindings you can also specify transform methods to transform the value forth and back.
+```html
+<div>
+   <input type="text" value="{{price|priceToString()|stringToPrice()}}"/>
+</div>
+```
+
+In this example the price gets transformed to a string which is shown in the input field. When the user changes the value the string is transformed back. The transform methods look like this:
+
+```js
+{
+   stringToPrice: function(string, originalValue){
+      return new Price(string);
+   },
+   priceToString: function(price){
+      return price.toString();
+   }
+};
+```
+  
+The transform back method gets as second parameter the original price. This should be returned if the input string is not valid for example.  
