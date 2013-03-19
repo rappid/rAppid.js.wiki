@@ -87,7 +87,7 @@ You can also pass parameters to a function binding. The following types are allo
 * Booleans: `true` `false`
 * Bindings like `a.b.c.d()`
 
-If you are using a binding as parameter every change of the binding will trigger the function and so the parent binding. I18n is a a good example where parameters are used:
+If you are using a binding as parameter every change of the binding will trigger the function and so the parent binding. **I18n** is a good example where parameters are used:
 
 ```html
 <div>
