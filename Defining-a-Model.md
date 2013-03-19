@@ -1,5 +1,4 @@
 
-
 This page explains how to define the schema of a model and specify validators. ( **Note** : The same techniques can be used for defining entities.) 
 
 An example model definition for a person can look like this: 
@@ -56,6 +55,6 @@ The idField is automatically added to the schema with the options `required = tr
 
 ## Validators
 
-Every model has an internal SchemaValidator which checks if the value is set and if the type of the value is the on in the schema. Extra model validators can be specified inside the validators array.
+Every model has an internal SchemaValidator which checks if the value is set and if the type of the value is the one in the schema. Extra model validators can be specified inside the validators array.
 
 rAppid.js comes with an EmailValidator and an RegExValidator. You can create your own validators by inheriting from `js.data.validator.Validator`. 
