@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.5.7
+
+* fixed destroying of EventBindables
+* introduced idField - field attribute for entities and models
+* added fqClassname support for type definition in schema 
+* provided hook for Collection paging parameters
+* fixed parsing loops for collection
+* added resourcePathToUri hook
+* added js/type/Color
+* implemented js/ui/ColorPicker
+* switched order of transform and transformBack methods in Bindings & fixed scoping problem
+* fixed DataView
+
+## 0.5.6
+
+* fixed input event for IE
+* fixed itemsCount for LocalStorageDataSource
+* fixed cloning of sub models
+* fixed some tests
+
+## 0.5.5
+
+* fixed empty string to primitiv bug
+* fixed destroying of bindings 
+
 ## 0.5.4
 
 * removed dependency to libxml and jsdom. Replaced with xmldom
