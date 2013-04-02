@@ -154,7 +154,7 @@ Custom events can be added by declaring the `componentEvents` attribute. The fol
                     editing: false
                 },
                 $classAttributes: ['item'],
-                events: ["remove"],
+                events: ["on:remove"], // custom event declaration
                 triggerOnRemove: function () {
                     this.trigger("on:remove", this.get("item"));
                 }
