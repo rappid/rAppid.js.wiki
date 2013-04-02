@@ -10,7 +10,7 @@ Bindings are used to keep the view and model ([[Bindable]]) in sync. They can be
 
 The first variable of a declarative binding must be defined in the initialization process of the component. For example in the **initialize** method or in the **defaults** properties. Otherwise **rAppid.js** won't find the binding scope. For the mentioned example, the **initialize** method looks like this: 
 ```javascript
-// initialize function in script tag
+// initialize function in a component
 initialize: function(){
    this.set('containerClass','my-class');
    this.set('name', 'Bob');
@@ -24,7 +24,7 @@ To access attributes of models and also sub-models in an easy way, **rAppid.js**
 
 ```javascript
 // initialize function in script tag
-initialize: function(Model){
+initialize: function(){
    var address = new Model({
       street: 'Some Street 11',
       city: 'Some City'
