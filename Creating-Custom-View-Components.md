@@ -118,7 +118,7 @@ In the following example, a function binding is used to calculate the src attrib
 
 ### Class Attributes
 
-Generally every attribute of a component is rendered, unless there is a specific render method or it is defined as a class attribute. This tells the renderer, not to add this attribute to the DOM element. Beside the attribute name it is also possible to define a regular expression to exclude a specific format of attribute names.
+Generally every attribute of a component is rendered, unless there is a specific render method or it is defined in `$classAttributes`. This tells the renderer not to add this attribute to the DOM element. Besides the attribute name it is also possible to define a regular expression to exclude a specific format of attribute names.
 
 
 ## An exchangeable Layout
