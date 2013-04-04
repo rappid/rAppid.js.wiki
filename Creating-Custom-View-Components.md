@@ -2,7 +2,7 @@
 
 Before you start creating your own components, please have a look at the [[XAML]] section.
  
-Custom view components can be defined either in XML or in Javascript. Components which have an inner layout should be defined in XML to make them more readable. Every View Component, which uses Placeholders and has a inner layout should inherit from `js.ui.View`. If there is no layout needed, the component can also inherit from `js.html.HTMLElement` or, if it's not an HTML element (e.g. SVG), from `js.core.DomElement`.     
+Custom view components can be defined either in XML or in Javascript. Components which have an inner layout should be defined in XML to make them more readable. Every view component, which uses placeholders and has a inner layout should inherit from `js.ui.View`. If there is no layout needed, the component can also inherit from `js.html.HTMLElement` or, if it's not a HTML element (e.g. SVG), from `js.core.DomElement`.     
 
 An example of a custom view component with a layout is the Checkbox component:
 
@@ -16,11 +16,11 @@ An example of a custom view component with a layout is the Checkbox component:
 </ui:CheckboxClass>
 ```
 
-All logic of a view component like rendering special attributes or handle DOM events can be written in the script tag of the XML file or in a code behind file (see [[XAML]]). 
+All logic of a view component like rendering special attributes or handle DOM events can be written in the script tag of the XML file or (like in the example) in the code behind file (see [[XAML]]). 
 
-Since rAppid.js is a component based framework,  every other component can be used inside a custom component. This makes the code highly reusable. 
+Inside a component every other component can be used. This makes the code highly reusable. 
 
-If there is no need to define an inner HTML layout or default children, the component can be defined in Javascript like the following example.   
+If the component has no inner HTML layout or default children, the component can also be defined in Javascript like the following example.   
 
 ```javascript
 define(["js/ui/View"], function (View) {
@@ -33,9 +33,24 @@ define(["js/ui/View"], function (View) {
 );
 ```
 
+## Initialization
+
+Every component get's initialized while added to the shadow DOM. The initialization process can be extended by overriding the following methods. (The methods are listed in the order of calling)
+
+1. `initialize()`
+ - default attributes are set
+ - additional attributes can be set
+ - event listeners can be bound
+ - *Note*: bindings are NOT evaluated yet  
+2. `_initializationComplete()`        
+ - bindings are evaluated and all initial attributes are available
+ - *Note*: don't forget `this.callBase()` as first call
+
+If you want to create children inside the initialization process you can override `createChildren()`
+
 ## Attribute rendering
 
-There are two ways to specify how attributes of a custom components are rendered.
+There are two ways to specify how attributes of a custom component are rendered.
 
 ### The Generic Render Method
 
@@ -141,7 +156,7 @@ Every attribute, which starts with "on" is an event attribute. The value of an e
 
 ### Adding Custom Events
 
-Custom events can be added by declaring the `componentEvents` attribute. The following example shows an item component, which triggers a `on:remove` event with the given item, when the user clicks on the remove button. 
+Custom events can be added by declaring the `events` attribute. The following example shows an item component, which triggers a `on:remove` event with the given item, when the user clicks on the remove button. 
 
 ```html
 <ui:View xmlns="http://www.w3.org/1999/xhtml"
@@ -169,13 +184,11 @@ Custom events can be added by declaring the `componentEvents` attribute. The fol
 </ui:View>
 ```
 
-In the XAML file a handler can be registered by adding the `onremove` attribute: 
+Now an event handler can be registered by adding the `onremove` attribute: 
 
 ```html
 <ui:ItemView onremove="_onRemoveHandler" item="{item}"/>
 ```
-
-So every time the button is clicked, the component triggers the `on:remove` event, which will be handled by the `_onRemoveHandler` method.
 
 ```javascript
    _onRemoveHandler: function (e) {
