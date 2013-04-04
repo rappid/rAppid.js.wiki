@@ -41,10 +41,10 @@ Every component get's initialized while added to the shadow DOM. The initializat
  - default attributes are set
  - additional attributes can be set
  - event listeners can be bound
- - *Note*: bindings are NOT evaluated yet  
+ - **bindings are NOT evaluated yet**  
 2. `_initializationComplete()`        
  - bindings are evaluated and all initial attributes are available
- - *Note*: don't forget `this.callBase()` as first call
+ - **don't forget to call `this.callBase()`**
 
 If you want to create children inside the initialization process you can override `createChildren()`
 
