@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.1
+
+* improved XSD schema generation
+* refactored script blocks to code behind files
+* fixed rAppid.js dependency in build command
+* added support for events in doc generator
+* added further documentation and schema definitions 
+
+## 0.6.0
+
+* improved doc command (includes now default attributes, static methods, etc.) 
+* added option for XSD schema generation
+* extended tests for REST api
+* fixed HTMLView
+* fixed rendering of checked state in input elements
+* added a lot of documentation
+
+
 ## 0.5.7
 
 * fixed destroying of EventBindables
