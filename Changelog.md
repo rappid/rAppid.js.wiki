@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.6.2
+
+* fixed removing of non-visible children
+* new UI component TreeView
+* fixed handling of zero items in SelectionView
+* introduced TemplatePlaceHolder
+* added documentation for many functions, defaults, events
+* fixed recursive XAML loading
+* PARAMETER() binding to bind application start parameter
+* removed inline `js:Script` code
+* fixed memory leak in NodeRenderingHandler
+* fixed binding evaluation for string
+* added openMenu, toggleMenu, to MenuButton
+* handle multiple save calls in Model
+* added possibility to set limit and offset for collection fetch calls
+* removed combined files from build
+
+### tests
+
+* added more REST-API tests
+
+### `rappidjs doc`
+
+* added support for xaml attributes
+* inner classes
+* @inherit annotation
+* line numbers
+
 ## 0.6.1
 
 * improved XSD schema generation
