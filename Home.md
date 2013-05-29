@@ -48,7 +48,8 @@ The installation of rAppid.js is simple done via [npm](http://npmjs.org/). For m
 npm install rAppid.js -d -g
 ```
 
-## Setup an rAppid.js application project 
+## Setup an rAppid.js application project
+
 ```
 rappidjs create app <ApplicationName> [<TargetDirectory>]
 ```
@@ -56,3 +57,9 @@ rappidjs create app <ApplicationName> [<TargetDirectory>]
 The ```create``` command will setup the directory structure and install the required modules, so that you can concentrate on developing application. Under the target directory there will be an directory named ```public```. Open the ```index.html``` file in your Browser or even better configurate the public directory as website root in your preferred web-server.
 
 *Note: If you want to test your application without configuring a web-server in a Google Chrome Browser, you have to start Chrome with the follwing parameters ```--disable-web-security```*
+
+## Working Live Examples
+
+* [TodoMVC Example](http://todo.rappidjs.com/#/) (not build)
+* [Spreadshirt T-Shirt Designer](http://www.spreadshirt.net/-C59?tablomat)
+* [Mobile Shop build on Spreadshirt API](http://m.spreadshirt.com/#/articles/page/1)
