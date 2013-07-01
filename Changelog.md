@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.6.4
+
+* fixed Bindings initialization
+* fixed caching of queryCollection
+* fixed visible attribute 
+* fixes in SelectionView & ItemsView
+* added fallback signature for Model.fetch()
+* fixed pop method in List
+* fixed modal windows in WindowManager
+* fixed enabled=false
+* removed unused prepare method in Model
+
+* added tests
+
+### Server
+
+* fixed endpoint initialization
+* fixed DELETE for REST Handler
+* added like operator for MongoDataSource
+* added context check for RestHandler
+* added check if referenced Models exists 
+* fixed context composing and parsing
+* fixed $itemsCount bug in ResourceHandler and MongoDataSource
+
+## 0.6.3
+
+* minor fixes in TreeView
+
 ## 0.6.2
 
 * fixed removing of non-visible children
