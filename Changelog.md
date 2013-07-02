@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.5
+
+* fixed sync scroll position in VirtualItemsView
+
 ## 0.6.4
 
 * fixed Bindings initialization
