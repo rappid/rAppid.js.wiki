@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.6
+
+* fixed ignoring of bindings in CDATA sections
+* new feature: parameterizable XAML event handlers     
+
 ## 0.6.5
 
 * fixed sync scroll position in VirtualItemsView
