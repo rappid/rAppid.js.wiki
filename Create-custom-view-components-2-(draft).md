@@ -157,7 +157,7 @@ define(["js/ui/View"], function(View){
       score: 0
     },
     ...
-    @override
+    // override
     _bindDomEvents: function(el){
       // call the super method 
       this.callBase();
