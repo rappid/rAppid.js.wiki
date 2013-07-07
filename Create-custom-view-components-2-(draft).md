@@ -12,7 +12,7 @@ Inside the XAML file HTML and every other component can be used. This makes the 
 
 ## Default attributes
 
-Every component has default attributes which should be defined by overriding the "defaults" property in the code-behind file. This is helpful for generating the documentation and schema file and it is important when using bindings on the attributes in the XAML file.
+Every component has default attributes which should be defined by overriding the "defaults" property in the code-behind file. This is important when using bindings on the attributes in the XAML file. Additionally it's helpful when generating the documentation and XSD schema file for the component.  
  
 The following default attributes are inherited from `js.ui.View`:
 
@@ -24,9 +24,7 @@ There are some more attributes that can be looked up in the docs.
 ## The initialization process
 
 Before a view component is rendered it get's initialized. In this process the bindings are evaluated, children are created and the annotated services are injected.
-The last method that is called is `_initializationComplete()`. 
-
-When you need to work with binded attributes or injected services, override this method. When overriding be sure to first call `this.callBase()`. After this all attributes and injected services are ready to use.
+The last method that is called is `_initializationComplete()`. When you need to work with binded attributes or injected services, override this method. When doing so be sure to first call `this.callBase()`. After this all attributes and injected services are ready to use.
 
 ```
 ...
@@ -41,14 +39,13 @@ When the initialization process is done the component get's rendered.
 
 # Rendering
 
-Every Component has a render method which returns a DOM element. Usually this method doesn't need to be overridden. 
-The render method creates a DOM node with the given tagName, renders all attributes for this node and adds the DOM event handlers to the element.  
+Every Component has a render method which returns a DOM element. Usually this method doesn't need to be overridden. The render method creates a DOM node with the given tagName, renders all attributes for this node and adds the DOM event handlers to the element.  
 
 ## Rendering single attributes
 
 To define how a single attribute is rendered, rAppid.js provides a generic render method. 
 Let's say we have a attribute named **loading** which is true or false. And we want to add a css class "loading" to the component every time the attribute is set to true.
-To do this we just need to add a method `_renderLoading` in the code behind file. The code for adding and removing the css class could then look like this:
+To do this we just need to add a method `_renderLoading` in the code behind file. rAppid.js automatically maps this render method to the attribute by comparing the attribute name. The code for adding and removing the css class could then look like this:
 
 ```
 ...
@@ -93,5 +90,87 @@ define(["js/ui/View"], function(View){
 })
 
 ```
+
+# Event handlers
+
+Components like a slider or a date picker need to listen for user inputs. The event handlers for these  elements should be defined in the XAML file by using the normal HTML syntax. The following example code describes a component with a **+** and a **-** button to increase and decrease a score. The eventhandler are registered by defining a function name for the *onclick* attributes in the buttons. 
+
+```
+<view:ExampleComponentClass xmlns:view="app.view" xmlns="http://www.w3.org/1999/xhtml">
+   <button onclick="increaseScore">+</button> 
+   <button onclick="decreaseScore">-</button>
+   <div>Score: {score}</div>
+</view:ExampleComponentClass>
+
+```
+
+The functions are defined in the code behind file which could look like this:
+
+```
+define(["js/ui/View"], function(View){
+
+  return View.inherit('app.view.ExampleComponentClass', {
+    score: {
+      score: 0
+    },
+    increaseScore: function(event){
+       // event.domEvent contains the original DOM Event
+       this.set('score', this.$.score+1);
+    },
+    decreaseScore: function(event){
+       // event.domEvent contains the original DOM Event
+       this.set('score', this.$.score-1);
+    }
+  });
+})
+```
+
+It is also possible to use functions with parameters. Through this you could define a function which get's the value to increase or decrease the score. This would look like this:
+
+```
+<view:ExampleComponentClass xmlns:view="app.view" xmlns="http://www.w3.org/1999/xhtml">
+   <button onclick="changeScoreBy(+1,event)">+</button> 
+   <button onclick="changeScoreBy(-1,event)">-</button>
+   <div>Score: {score}</div>
+</view:ExampleComponentClass>
+```
+
+The function in the code behind file then get's the parameter as input. If the event is also needed in the event handler you can pass this by declaring the **event** parameter. 
+
+```
+  changeScoreBy: function(value, event){
+       // event.domEvent contains the original DOM Event
+       this.set('score', this.$.score+value);
+  }
+```
+
+**Note**: It is also possible to use binding paths inside an event handler declaration. The handler function then get's the current values of this paths. 
+
+Event handlers can also be registered in the code-behind file. Therefor override the method `_bindDomEvents` which get's called in the render process. The following examples demonstrates how to bind to the click event.
+
+
+```
+define(["js/ui/View"], function(View){
+
+  return View.inherit('app.view.ExampleComponentClass', {
+    score: {
+      score: 0
+    },
+    ...
+    @override
+    _bindDomEvents: function(el){
+      // call the super method 
+      this.callBase();
+      // bind to a DOM event
+      this.bindDomEvent('click', function(e){
+         alert("Hello");
+      });
+    } 
+  });
+})
+```
+
+The counterpart to the `bindDomEvent` method is `unbindDomEvent`. These methods can also be used in the attribute render functions to register and deregister event handlers.
+
 
 to be continued ...
