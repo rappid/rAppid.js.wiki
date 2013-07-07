@@ -59,7 +59,7 @@ _renderLoading: function(loading, wasLoading){
 ...
 ```
 
-## Rendering Using bindings
+## Rendering using Bindings
 
 Inside the XAML file bindings can be used to render DOM attributes or to control sub components. Let's say we have a component that calculates some value out of two other and renders the calculated result.
 
