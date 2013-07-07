@@ -144,7 +144,7 @@ The function in the code behind file then get's the parameter as input. If the e
   }
 ```
 
-**Note**: It is also possible to use binding paths inside an event handler declaration. The handler function then get's the current values of this paths. 
+**Note**: It is also possible to use binding paths inside an event handler declaration. The handler function then get's the current value of the path. 
 
 Event handlers can also be registered in the code-behind file. Therefor override the method `_bindDomEvents` which get's called in the render process. The following examples demonstrates how to bind to the click event.
 
