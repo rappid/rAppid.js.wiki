@@ -45,7 +45,7 @@ Every Component has a render method which returns a DOM element. Usually this me
 
 To define how a single attribute is rendered, rAppid.js provides a generic render method. 
 Let's say we have a attribute named **loading** which is true or false. And we want to add a css class "loading" to the component every time the attribute is set to true.
-To do this we just need to add a method `_renderLoading` in the code behind file. rAppid.js automatically maps this render method to the attribute by comparing the attribute name. The code for adding and removing the css class could then look like this:
+To do this we just need to add a method `_renderLoading` in the code-behind file. rAppid.js automatically maps this render method to the attribute by comparing the attribute name. The code for adding and removing the css class could then look like this:
 
 ```
 ...
@@ -73,7 +73,7 @@ The XAML of such component could look like this.
 </view:CalculatorClass>
 ```
 
-The code behind file contains the logic for calculating the value. Here the attributes "a" and "b" are multiplied.
+The code-behind file contains the logic for calculating the value. Here the attributes "a" and "b" are multiplied.
 
 ```
 define(["js/ui/View"], function(View){
@@ -93,7 +93,7 @@ define(["js/ui/View"], function(View){
 
 # Event handlers
 
-Components like a slider or a date picker need to listen for user inputs. The event handlers for these  elements should be defined in the XAML file by using the normal HTML syntax. The following example code describes a component with a **+** and a **-** button to increase and decrease a score. The eventhandler are registered by defining a function name for the *onclick* attributes in the buttons. 
+Components like a slider or a date picker need to listen for user inputs. The event handlers for these  elements should be registered in the XAML file by using HTML syntax. The following example code describes a component with a **+** and a **-** button to increase and decrease a score. The event handlers are registered by defining a function name for the *onclick* attributes in the buttons. 
 
 ```
 <view:ExampleComponentClass xmlns:view="app.view" xmlns="http://www.w3.org/1999/xhtml">
@@ -104,7 +104,7 @@ Components like a slider or a date picker need to listen for user inputs. The ev
 
 ```
 
-The functions are defined in the code behind file which could look like this:
+The functions are defined in the code-behind file which could look like this:
 
 ```
 define(["js/ui/View"], function(View){
@@ -125,7 +125,7 @@ define(["js/ui/View"], function(View){
 })
 ```
 
-It is also possible to use functions with parameters. Through this you could define a function which get's the value to increase or decrease the score. This would look like this:
+It is also possible to register functions with parameters as event handlers. Through this you can define a function which increases or decreases the score by a given value. This can look like this:
 
 ```
 <view:ExampleComponentClass xmlns:view="app.view" xmlns="http://www.w3.org/1999/xhtml">
@@ -135,7 +135,7 @@ It is also possible to use functions with parameters. Through this you could def
 </view:ExampleComponentClass>
 ```
 
-The function in the code behind file then get's the parameter as input. If the event is also needed in the event handler you can pass this by declaring the **event** parameter. 
+The function in the code-behind file then get's the value as input. If the event is also needed in the event handler you can pass this by declaring the **event** parameter. 
 
 ```
   changeScoreBy: function(value, event){
@@ -146,7 +146,7 @@ The function in the code behind file then get's the parameter as input. If the e
 
 **Note**: It is also possible to use binding paths inside an event handler declaration. The handler function then get's the current value of the path. 
 
-Event handlers can also be registered in the code-behind file. Therefor override the method `_bindDomEvents` which get's called in the render process. The following examples demonstrates how to bind to the click event.
+Event handlers can also be registered in the code-behind file. Therefor override the method `_bindDomEvents` which get's called in the render process. The following examples demonstrates how to bind programmatically to the click event.
 
 
 ```
@@ -172,5 +172,39 @@ define(["js/ui/View"], function(View){
 
 The counterpart to the `bindDomEvent` method is `unbindDomEvent`. These methods can also be used in the attribute render functions to register and deregister event handlers.
 
+# Defining custom events
 
-to be continued ...
+Custom events are useful to notify other components about specific states. To define custom events overwrite the events property in the code-behind file like in the following example:
+
+```
+define(["js/ui/View"], function(View){
+
+  return View.inherit('app.view.ExampleComponentClass', {
+    ...
+    // custom event definition
+    events: ["on:buttonClick"],
+    
+    // method which triggers the event
+    _triggerEvent: function(){
+      var eventData = {
+          "foo": "bar"
+      };
+      this.trigger("on:buttonClick",eventData);
+    }
+   
+  });
+})
+```
+
+To trigger the event use the `trigger` method like above. External components are now able to register event handlers via XAML like in the following code snippet.
+
+*Note*: The colon is only needed in the code-behind file. 
+
+```xml
+
+<div>
+  <view:ExampleComponent onbuttonClick="doSomething('crazy')"/>
+</div>
+
+``` 
+
