@@ -24,7 +24,7 @@ This creates a new instances of I18n and adds it to the injection container. Als
 
 A named instances can be added at runtime using the following code.
 
-```
+```js
 var myInstance = new MyClass();
 this.$stage.$injection.addInstance("globalName", myInstance);
 ```
