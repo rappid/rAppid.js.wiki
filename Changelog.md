@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.7
+
+* introduced js:Repeat
+* Refactored ItemsView and SelectionView to use js:Repeat
+* added support for data uri's in XAML plugin
+* added template for tabs of TabView 
+* fixed event target in EventHandler
+* introduced ErrorProvider for translating ui:Field
+
+### Server
+
+* fixed composing in MongoDataSource
+* added support for authentication & registration
+
+
 ## 0.6.6
 
 * fixed ignoring of bindings in CDATA sections
