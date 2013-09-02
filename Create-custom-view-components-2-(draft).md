@@ -8,6 +8,8 @@ In most cases a view component consists of a layout and some logic behind that l
 Both files represent classes, where the XAML class inherits from the code-behind class.
 The code-behind file should inherit from `js.ui.View` which represents the base for all HTML view components.
 
+**Note:** Be sure to run the rappidjs config command after creating a XAML component. Otherwise rAppid.js won't find the file.
+
 Inside the XAML file HTML and every other component can be used. This makes the code highly reusable. Through the decoupling of structure and logic it's also possible to create different views for one code-behind file.
 
 ## Default attributes
