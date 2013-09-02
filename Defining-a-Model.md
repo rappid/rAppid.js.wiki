@@ -81,6 +81,10 @@ Model.inherit('app.model.Person',{
 
 ```  
 
+### The href field
+
+When talking to a REST-API the payload includes a href which can also be part of the model. The default **hrefField** is **href**. You can override this by defining another **hrefField**. 
+
 ## Validators
 
 Every model has an internal SchemaValidator which checks if the value is set and if the type of the value is the one in the schema. Additional model or field validators can be specified inside the validators property.  
