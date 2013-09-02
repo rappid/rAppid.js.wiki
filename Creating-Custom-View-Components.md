@@ -25,8 +25,21 @@ There are some more attributes that can be looked up in the docs.
 
 ## The initialization process
 
-Before a view component is rendered it get's initialized. In this process the bindings are evaluated, children are created and the annotated services are injected.
-The last method that is called is `_initializationComplete()`. When you need to work with binded attributes or injected services, override this method. When doing so be sure to first call `this.callBase()`. After this all attributes and injected services are ready to use.
+Before a view component is rendered it get's initialized. In this process the bindings are evaluated, children are created and the annotated services are injected. The following methods can be overridden for this:
+
+1. `initialize()`
+ - default attributes are set
+ - additional attributes can be set
+ - event listeners can be bound
+ - **bindings are NOT evaluated yet**  
+2. `_initializationComplete()`        
+ - bindings are evaluated and all initial attributes are available
+ - **don't forget to call `this.callBase()`**
+
+If you want to create children inside the initialization process you can override `createChildren()`
+
+
+The last method that is called is `_initializationComplete()`. When you need to work with bound attributes or injected services, override this method. When doing so be sure to first call `this.callBase()`. After this all attributes and injected services are ready to use.
 
 ```
 ...
