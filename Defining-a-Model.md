@@ -3,13 +3,25 @@ This page explains how to define the schema of a model and specify validators. (
 An example model definition for a person looks like this: 
 
 ```js
-define(["js/data/Model", "js/data/validator/EmailValidator"], function(Model, EmailValidator){
+define(["js/data/Model", "js/data/validator/EmailValidator", "app/entity/Address", "js/data/Collection", "app/model/Relation"], function(Model, EmailValidator, Address, Collection, Relation){
 
   return Model.inherit('app.model.Person',{
     schema: {
        name: String,
        birthDate: Date,
-       email: String
+       email: String,
+       // A list of Address entities
+       // Whole data is saved in Person model
+       addresses: {
+         required: false,
+         type: [Address]
+       },
+       // A collection of linked Relations
+       // Saves only the links to the Relations in the Person model
+       relations: {
+         required: false,
+         type: Collection.of(Relation)
+       }
     },
     validators: [
       new EmailValidator({
