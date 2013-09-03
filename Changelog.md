@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.6.8
+
+* browser object now contains vendor prefixes
+* added **animationClass** to DomElement (animation class for adding and removing children)
+* options for **fetch** method are now optional
+* implemented push state support in History
+* **onChange** annotation now supports paths
+* fixed adding and removing of loading class in VirtualItemsView
+* fixed some problems with SelectionView
+* fixed querying and sorting in DataGrid
+* fixed IE9 compatibility
+* fixed MSPointer event mapping
+* fixed *.woff font-loading in Svg.FontLoader
+
+### Server
+
+* added AuthroizationProvider
+* added tests for authentication and authorization
+* fixed encoding and decoding of paths and hrefs in RestHandler
+* fixed server command for latest requirejs (shim warnings)
+* fixed some bugs in MongoDataSource
+
+
 ## 0.6.7
 
 * introduced js:Repeat
