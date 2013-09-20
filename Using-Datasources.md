@@ -48,7 +48,7 @@ Before a DataSource can be used it must be configured. This is usually done in X
     </data:MongoDataSource>
 ```
 
-The model classes contain the schema of the data. Have a look here for how to define the schema.
+The model classes contain the schema of the data. Have a look [[here|Defining-a-Model]] for how to define the schema.
 
 ### Instantiation of a collection
 
