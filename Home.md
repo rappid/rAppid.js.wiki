@@ -28,7 +28,7 @@ rAppid.js is under rapid development by the authors Tony Findeisen and Marcus Kr
 * Dependency [[Injection]]
 * [Inline JavaScript](Script) usage in [[XAML]]
 * Active Record Pattern for Models / Single Instance Model Stores
-* [Datasource][Using-Datasources] with Processors ([[RestDataSource]] + JSON Processor, XMLProcessor in future)
+* [[Datasources]] with Processors ([[RestDataSource]] + JSON Processor, XMLProcessor in future)
 * Abstract data access layer, which will later supports MongoDb
 * [[I18n]]
 * [[Command-Line-Interface]]
