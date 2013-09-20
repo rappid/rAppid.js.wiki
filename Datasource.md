@@ -1,12 +1,12 @@
-# Datasource
+# Using Data Sources
 
-The Datasource in rAppid.js provides an abstract, complexe interface which should enable to connect to any kind of data source. While designing the interface we always took an eye on connecting
+DataSources provide an abstract interface to connect to any kind of persistence layer. While designing the interface we always took an eye on connecting
 
 * to web services
 * to LocalStorage
-* and even to DataBases
+* and even to databases (like MongoDB)
 
-Using the data source should be transparent to the developer, so that the concrete data source implementation can be replaced, without changing the written source code. It allows to access data on the client via a web-services and during [[node-rendering]] with a MongoDbDataSource for example.
+Using a data source should be transparent to the developer, so that the concrete implementation can be replaced without changing the application logic.
 
 ## Concepts
 
@@ -27,31 +27,98 @@ Model: Entity + Load/Save/Delete
 List <-- Collection
 ```
 
+For loading and saving models or collections, rAppid.js follows the [Active Record pattern](http://en.wikipedia.org/wiki/Active_record_pattern) and [REST](http://en.wikipedia.org/wiki/REST). So you call the load and save methods directly on the instances.
+
+Furthermore rAppid.js comes with a **Single Instance Cache** which means that every model instance only exists one time inside a an application. With this technique the developer doesn't need to worry that somewhere in the application is a model instance which is not updated.  
+
 ## Using a DataSource
 
-This part explains how to work with models and collections. For fetching and saving models or collections, rAppid.js follows the [Active Record pattern](http://en.wikipedia.org/wiki/Active_record_pattern) and [REST](http://en.wikipedia.org/wiki/REST).
+This part explains how to configure a DataSource and work with models and collections. The following concepts apply on every DataSource implementation. 
+
+### Configuration of a DataSource
+
+Before a DataSource can be used it must be configured. This is usually done in XAML. The following example shows a RestDataSource which is configured for a **users** and a **companies** resource. The ResourceConfigurations are used to map the REST paths to the model classes. The same configurations can be used for a LocalStorageDataSource or a MongoDataSource. 
+
+```xml
+   <data:RestDataSource cid="dataSource" cid="api" gateway="api" endPoint="api">
+        <conf:DataSourceConfiguration>
+            <conf:ResourceConfiguration modelClassName="app.model.User" path="users"/>
+            <conf:ResourceConfiguration modelClassName="app.model.Company" path="companies" upsert="true"/>
+        </conf:DataSourceConfiguration>
+    </data:MongoDataSource>
+```
+
+The model classes contain the schema of the data. Have a look here for how to define the schema.
+
+### Instantiation of a collection
+
+Collections must be instantiated in the context of a specific DataSource. Therefor we call `createCollection` and pass in the Factory of the collection. This can be done like in the following example:
+
+```js
+var dataSource = this.$.dataSource; // dataSource from injection
+var users = dataSource.createCollection(Collection.of(User)); // creates a user collection instance 
+```
+
+This returns a collection instance for fetching users. This collection is automatically cached inside the dataSource. So when this statement is called again the same collection instance will be returned. 
+
+### Fetching collections
+
+Collections are fetched page wise in the background. This prevents the developer to load big amounts of data at once, which could slow down your application. The following examples shows the two methods for fetching items of a collection. 
+
+```js
+users.fetch({}, function(err, users){
+
+  // returns the fully fetched collection with user models
+
+});
+
+users.fetchPage(4, {}, function(err, userPage){
+
+  // returns the page with index 4  
+
+});
+```
+The page size of of a collection can be defined in the DataSource by setting the **collectionPageSize** attribute. 
+
+If you want to fetch a specific set of data you can also use the options object and pass in some **offset** and **limit**. This will return a collection page with the size of the given **limit**.
+
+```js
+users.fetch({
+  offset: 100,
+  limit: 2
+  }, function(err, userPage){
+
+  // returns a collection page with exact 2 users.
+
+});
+```
+
+
+
+
 
 ### Instantiation of a model 
 
-Before a model can be fetched or saved an instance must be created by the DataSource.
+Before a model can be fetched or saved we need to create a instance of the model. A model is strongly related to a collection. Therefor it also should be instantiated in the context of the collection.
 
 ```js
-var dataSource = new RestDataSource(); // mock instantiation of a dataSource
+var dataSource = this.$.dataSource; // dataSource from injection
+var users = dataSource.createCollection(Collection.of(User)); // creates a user collection instance 
 
-var newPerson = dataSource.createEntity(PersonClass); // creates a person instance without an id
-var person = dataSource.createEntity(PersonClass, 1); // creates a person instance with id = 1
+var user = users.createItem();  // instantiates a fresh user without ID 
+var knownUser = users.createItem(2);  // instantiates a known user with ID
 
 ```
  
 
 ### Fetching a model
 
-To fetch a model the instance must be instantiated with an ID in the given dataSource. The model data can then be easily fetched like this:
+To fetch a model the instance must be instantiated with an ID in the given collection. The model data can then be easily fetched like this:
 
 ```js
 
-person.fetch({}, function(err){
-  // callback
+person.fetch({}, function(err, person){
+  // callback with fetched person
 });
 
 ```
@@ -66,26 +133,23 @@ To update or save a new a model the common *save* method is used. rAppid.js diff
 
 ```js
 
-var newPerson = dataSource.createEntity(PersonClass); // creates a person instance without an id
-var person = dataSource.createEntity(PersonClass, 1); // creates a person instance with id = 1
+var newUser = users.createItem(); // creates a user instance without an id
+var user = users.createItem(1); // creates a user instance with id = 1
 
 /** creates a new person. After creation the ID field is set */
-newPerson.save(null, function(err, model){
+newUser.save(null, function(err, model){
   // callback
 });
 
 
 
 /** updates the existing model with ID 1 */
-person.set('firstName','Adam');
+user.set('firstName','Adam');
 
-person.save(null, function(err, model){
+user.save(null, function(err, model){
   // callback
 });
 ```
-
-### Loading a Collection
-
 
 ## DataSource classes
 
