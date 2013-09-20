@@ -1,13 +1,16 @@
 # Injection
 
-Injection is a powerful feature where you require objects from a specified type and get them. This allows to work with different implementations for the browser, node or in test caces and replaces the static methods `MyClass.createInstance()`, because those wouldn't work on node*. 
+Injection is a powerful feature which let's you inject objects, services or components of a specific type or name inside a component. It helps you to wire up the application and components with the services they need. 
 
-~~*Injection is currently available only for `Component`s and must be declared inside your application.~~ 
-External injection will be available soon.*
+Additionally it allows you to work with different implementations of the required services depending on your context or environment. 
 
 Injection is available by default for all `Component`s and for `Bindable`s that are setup on the `Bus`
+( **Note**: External injection will be available soon.)
+
 
 ## Setup injection in your application
+
+There are two ways to inject components into the application. The following example shows how to do this in the application XAML.
 
 ```
 <js:Application xmlns:js="js.core" xmlns:conf="js.conf">
@@ -18,11 +21,11 @@ Injection is available by default for all `Component`s and for `Bindable`s that 
 </js:Application>
 ```
 
-This creates a new instances of I18n and adds it to the injection container. Also a configuration is added which configures the injection container to allow the creation of js.data.LocalStorageDataSource if no instance from requested type is available.
+This will create a new instance of I18n and add it to the injection container. Also a configuration is added which configures the injection container to allow the creation of js.data.LocalStorageDataSource if no instance from requested type is available.
 
 ## Adding named instances
 
-A named instances can be added at runtime using the following code.
+A named instances can be added at runtime using the following code inside your code behind file.
 
 ```js
 var myInstance = new MyClass();
@@ -54,15 +57,13 @@ define(['js/core/Module', 'js/data/DataSource'], function(Module, DataSource) {
 });
 ```
 
-\* Of cause would static methods work on node, but these class methods are shared by all application instances rendered parallel on node. 
-
 ## Injection for Bindables
 
-The application global scope is the `Stage`. It's available by default for all `Component`s created with XAML or with the `createComponent` method. To make `Injection` available for `Bindable`s theses instances must be setup via the `Bus` either from an component or from a bindable that is already setup.  
+The application global scope is the `Stage`. It's available by default for all `Component`s created with XAML or with the `createComponent` method. To make `Injection` available for `Bindables` theses instances must be setup via the `Bus` either from a component or from a bindable that is already setup.  
 
 For example image the following specific Bindable
 
-```
+```js
 define(["js/core/Bindable", "js/core/Bus", "js/core/I18n"], function(Bindable, Bus, I18n) {
 
     return Bindable.inherit("app.MyBindable", {
