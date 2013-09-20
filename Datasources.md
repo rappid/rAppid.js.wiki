@@ -1,4 +1,4 @@
-# Using Data Sources
+# Data Sources
 
 DataSources provide an abstract interface to connect to any kind of persistence layer. While designing the interface we always took an eye on connecting
 
