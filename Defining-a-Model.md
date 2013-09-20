@@ -1,5 +1,5 @@
 This page explains how to define the schema of a model and specify validators. 
-(**Note** : The same techniques can be used for defining entities.) 
+( **Note** : The same techniques can be used for defining entities.) 
 
 An example model definition for a person can look like this: 
 
