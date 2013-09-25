@@ -79,3 +79,29 @@ rappidjs install <pkg> <version> <dir>
 rappidjs interactive
 	user interactive installation helper
 ```
+
+### build
+```
+rappidjs build [file:=build.json] [-v version]
+        packages the application with the given build config and version
+```
+
+The build config can look like this:
+
+```
+{
+    "modules" : [
+        {
+            "name": "app/Todo",  // name of new packaged module 
+            "include": [
+                "xaml!app/Todo"  // list of files to include
+            ]
+        }
+    ],
+    "indexFile": "index.html",  // the index file to use
+    "targetDir" : "build",  // the target dir
+    "uglify" : true, // uglify src
+    "usePackageVersion": true  // use version from package.json -> creates a new director inside target dir  
+    "removeCombined": false  // removes all packaged files if true
+}
+``` 
