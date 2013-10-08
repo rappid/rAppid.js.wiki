@@ -153,10 +153,19 @@ define(["js/data/validator/Validator"], function(Validator){
 });
 ```
 
-## 3. Creating our form
+## 3. Creating the form
+
+
+// Create the XAML and the CodeBehind file
 
 Now we have our validators defined switch back to our application XAML and define the UI form the form.
 
 We use plain input fields and bind the fields of the person to the value attributes.
 
-In the code behind file we need to create an empty person instance by defining it in the defaults. 
+In the code behind file we need to create an empty person instance by defining it in the defaults.
+
+
+## 4. Calling the validate method
+
+Now we have the form defined we need to call the validate method inside the submit handler. 
+Calling the validate method validates the whole model and applies the errors.      
