@@ -108,7 +108,7 @@ The next step is to write a validator with a custom validate method. The **Valid
 * `validate: function(entity, options, callback)` - for asynchronous validation
 * `_validate: function(entity)` - for synchronous validation
 
-The `validate` method should return the error as **second** parameter of the callback. The following example shows a validator that checks if an email already exists. 
+The `validate` method allows asynchronous validation. Therefor it should return the error as **second** parameter of the callback. The following example shows a validator that checks if an email already exists. 
 
 ```js
 define(["js/data/validator/Validator"], function(Validator){
