@@ -11,13 +11,13 @@ We should now see the application running in the browser. Once we are done we co
 
 Let's say we have a person with the following fields:
 
-* firstName - required
-* lastName - required
-* address -  required
-* birthdate - required
-* email - optional
+* **firstName** - required
+* **lastName** - required
+* **address** -  required
+* **birthdate** - required
+* **email** - optional
 
-Therefor we need to create a *Person* class under `app/model` which inherits from `js/data/Model` and define the schema.
+Therefor we need to create a **Person** class under `app/model` which inherits from `js/data/Model` and define the schema.
 
 ```js
 define(["js/data/Model", "app/entity/Address"], function(Model, Address){
@@ -41,7 +41,7 @@ define(["js/data/Model", "app/entity/Address"], function(Model, Address){
 
 In the schema we can describe which fields are required and which not. The **required** status and the **type** will get validated automatically.
 
-Now we have our person model. What we also need is the *Address* entity. This file we put under `app/entity` . The code for this entity looks like in the following snippet:
+Now we have our person model. What we also need is the **Address** entity. This file we put under `app/entity` . The code for this entity looks like in the following snippet:
 
 ```js
 define(["js/data/Entity"], function(Entity){
@@ -67,7 +67,7 @@ The address entity inherits from `js/data/Entity` which means that it is a depen
 ### Adding validators
 
 For the email field we want to add some more validation logic. Therefor we create a EmailValidator that inherits from a RegExValidator. The RegExValidator validates a field by a regular expression. 
-We create the *EmailValidator* class inside the *Person* class and add it to the validators array of *Person*.
+We create the **EmailValidator** class inside the **Person** class and add it to the validators array of **Person**.
   
 ```js
 define(["js/data/Model", "app/entity/Address", "js/data/validation/RegExValidator"], function(Model, Address, RegExValidator){
@@ -99,16 +99,16 @@ define(["js/data/Model", "app/entity/Address", "js/data/validation/RegExValidato
 
 ```
 
-While instantiation we tell the Validator the field he needs to validate. In this case *"email"*.
+While instantiation we tell the Validator the field he needs to validate. In this case **email**.
 
 ### A custom validate method
 
-The next step is to write a validator with a custom validate method. The *Validator* base class offers to validate methods to override. 
+The next step is to write a validator with a custom validate method. The **Validator** base class offers to validate methods to override. 
 
 * `validate: function(entity, options, callback)` - for asynchronous validation
 * `_validate: function(entity)` - for synchronous validation
 
-The `validate` method should return the error as *second* parameter of the callback. The following example shows a validator that checks if an email already exists. 
+The `validate` method should return the error as **second** parameter of the callback. The following example shows a validator that checks if an email already exists. 
 
 ```js
 define(["js/data/validator/Validator"], function(Validator){
