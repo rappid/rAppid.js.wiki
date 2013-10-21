@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.6.9
+
+* enableInspection for rappidjs-devtools extension (https://chrome.google.com/webstore/detail/rappidjs-devtools/oalmajpfbgkkfeamkmgmmccnjfojogbh)
+* fixed rendering in SelectionView
+* introduced `serverOnly`, `compose` to schema
+* fixed binding on list items
+* added Flag for evaluation of Bindings in the constructor of Bindables
+* fixed back button of browser
+* respect preventDefault for push state navigation
+* clear src attribute for image nodes
+* fixed schema validation for sub entity lists
+* added createWindow function to WindowManager
+* fixed hasClass method in DomElement
+* added placeholder support for input element
+* documentation
+* better IE support
+* introduced beforeModelFetch hook
+* rows & cols for textarea
+* new AppClass template
+* fixed path bindings for onChange("some.path")
+* fixed SegmentedView
+
+### UI
+
+* slider
+
+### Server
+
+* fixed query merging in MongoDataSource
+* Default port for web server is now :8080
+
+### CLI
+
+* respect absolute urls in rappidjs build command
+* added version command
+
+
 ## 0.6.8
 
 * browser object now contains vendor prefixes
