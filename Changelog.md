@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0
+
+* fixed scoping issue which let internal children access external scope of a component
+* fixed visible rendering for last component in a list
+* Added *back* method to History
+* Added web tests for TabView
+* Added more web tests for visible attribute
+* Added more web tests for SelectionView
+* changed attribute initialization for template components 
+* Optimized SelectionView by differentiating between multiSelect = true and false
+
 ## 0.6.9
 
 * enableInspection for rappidjs-devtools extension (https://chrome.google.com/webstore/detail/rappidjs-devtools/oalmajpfbgkkfeamkmgmmccnjfojogbh)
