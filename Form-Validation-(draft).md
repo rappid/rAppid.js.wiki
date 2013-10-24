@@ -174,7 +174,6 @@ _handleButtonClick: function(){
 ```
 
 If you have registered asynchronous validators then this should look like in the following snippet.
-The following example shows how this is done in a synchronous way.
 
 ```js
 
