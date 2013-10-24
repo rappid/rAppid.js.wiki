@@ -182,7 +182,7 @@ _handleButtonClick: function(){
   // take the person instance 
   var person = this.$.person;
   // call validate
-  person.validate(function(err){
+  person.validate({},function(err, validationErrors){
     if(!err){
       if(person.isValid()){
         person.save();
@@ -194,5 +194,31 @@ _handleButtonClick: function(){
   
   
 }
+
+```
+
+### Validation options
+
+There are several options you can pass to the validate method:
+
+* **fields** - Array of fields to validate - default null
+* **reset** - if true all errors are cleared before validation - default true
+* **setErrors** - if true the validation errors are set on the model - default true 
+
+For example a validate call which only validates the email field looks like this:
+
+```js
+
+ person.validate({
+     fields: ["email"]
+   },function(err, validationErrors){
+    if(!err){
+      if(person.isValid()){
+        person.save();
+      } else {
+        alert("Person is not valid");
+      }
+    }
+  });
 
 ```
