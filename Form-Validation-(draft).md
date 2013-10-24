@@ -1,14 +1,10 @@
-# Form Validation
+# Model Validation
 
-This example shows how to do edit a model and do form validation.
+This example shows how use model validation.
 
-## 1. Setting up the applicaion
+## 1. Defining the model
 
-Let's create a new application with `rappidjs create app FormValidation` and start the server inside the project dir.
-We should now see the application running in the browser. Once we are done we continue with creating our Model.
-
-## 2. Creating the model
-
+First of all we need to define a Model with it's schema. 
 Let's say we have a person with the following fields:
 
 * **firstName** - required
@@ -41,7 +37,7 @@ define(["js/data/Model", "app/entity/Address"], function(Model, Address){
 
 In the schema we can describe which fields are required and which not. The **required** status and the **type** will get validated automatically.
 
-Now we have our person model. What we also need is the **Address** entity. This file we put under `app/entity` . The code for this entity looks like in the following snippet:
+Now we have our person model. What we also need is the **Address** entity. We put this file under `app/entity` . The code for this entity looks like in the following snippet:
 
 ```js
 define(["js/data/Entity"], function(Entity){
@@ -62,7 +58,7 @@ The address entity inherits from `js/data/Entity` which means that it is a depen
 
 // TODO: move this to "Writing validators"
 
-## 3. Adding some validation logic
+## 2. Adding some validation logic
 
 ### Adding validators
 
@@ -71,7 +67,7 @@ We create the **EmailValidator** class inside the **Person** class and add it to
   
 ```js
 define(["js/data/Model", "app/entity/Address", "js/data/validation/RegExValidator"], function(Model, Address, RegExValidator){
-   
+  // inherits from the imported RegExValidator 
   var EmailValidator = RegExValidator.inherit({
       defaults: {
           errorCode: 'emailError',
@@ -153,19 +149,51 @@ define(["js/data/validator/Validator"], function(Validator){
 });
 ```
 
-## 3. Creating the form
+## 3. Validating the model
 
+Every entity or model has a validate method, which needs to be called to validate the fields.
 
-// Create the XAML and the CodeBehind file
+The following example shows how this is done in a synchronous way.
 
-Now we have our validators defined switch back to our application XAML and define the UI form the form.
+```js
 
-We use plain input fields and bind the fields of the person to the value attributes.
+// in some code-behind file
+_handleButtonClick: function(){
+  // take the person instance 
+  var person = this.$.person;
+  // call validate
+  person.validate();
+  
+  if(person.isValid()){
+    person.save();
+  } else {
+    alert("Person is not valid");
+  }
+}
 
-In the code behind file we need to create an empty person instance by defining it in the defaults.
+```
 
+If you have registered asynchronous validators then this should look like in the following snippet.
+The following example shows how this is done in a synchronous way.
 
-## 4. Calling the validate method
+```js
 
-Now we have the form defined we need to call the validate method inside the submit handler. 
-Calling the validate method validates the whole model and applies the errors.      
+// in some code-behind file
+_handleButtonClick: function(){
+  // take the person instance 
+  var person = this.$.person;
+  // call validate
+  person.validate(function(err){
+    if(!err){
+      if(person.isValid()){
+        person.save();
+      } else {
+        alert("Person is not valid");
+      }
+    }
+  });
+  
+  
+}
+
+```
