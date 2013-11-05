@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.1
+
+* rappidjs version command now can set the version
+* moved js/html/a.js to js/html/A.js
+* fixed missing dependency to esprima
+* added NotificationManager
+* fixed Checkbox Component
+* re-enabled all web tests
+
 ## 0.7.0
 
 * fixed scoping issue which let internal children access external scope of a component
