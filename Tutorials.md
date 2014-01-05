@@ -43,3 +43,8 @@ Our hello.xml looks like this :
 ```
 
 ## Binding Examples
+
+
+## Extending a existing component
+
+## Providing own markup for existing UI component
