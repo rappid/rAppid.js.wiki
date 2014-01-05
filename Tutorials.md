@@ -48,3 +48,5 @@ Our hello.xml looks like this :
 ## Extending a existing component
 
 ## Providing own markup for existing UI component
+
+## Using Drag and Drop
