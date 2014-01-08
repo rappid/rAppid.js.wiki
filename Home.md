@@ -16,9 +16,10 @@ rAppid.js is under rapid development by the authors Tony Findeisen and Marcus Kr
 * [[XAML]] write your application 
 * Defining a [[Class]]
 * [[Creating Custom View Components]] 
-* Define Modules and load them with the [[ModuleLoader]]
+* Define modules and load them with the [[ModuleLoader]]
 * [[Optimize]] and deploy your application
-* Create the [[Server]] side 
+* Create the [[Server]] side
+* Build and provide your own modules as [[Component Library Project]]
 
 ## Features 
 * Combination of [[XAML]]-Components and HTML5
