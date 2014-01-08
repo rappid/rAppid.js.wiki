@@ -1,6 +1,6 @@
-On this page you should learn, how to create and share a component you have build for rappidjs.
+On this page you should learn, how to create and share a component you have build for rAppid.js.
 
-As an Example project you can use [rappidjs-google](https://github.com/rappid/rappidjs-google) which is a module we build to integrate Google Analytics to your rappidjs based application.
+As an Example project you can use [rappidjs-google](https://github.com/rappid/rappidjs-google) which is a module we build to integrate Google Analytics to your rAppid.js based application.
 
 ### Create a library project
 
@@ -44,8 +44,15 @@ First you have to create a directory for your root namespace, for example `mystu
         }
     }
 
+As you can see, we use *rappidjs* as prefix for the module name on npm, to mark it as a rappidjs-compatible module. This is not required but recommended.
 
-### publish it to npm
+**TODO**: Example directory structure
+
+### Test your custom library
+
+**TODO**
+
+### Publish your library
 
 Since we use [npm](http://npmjs.org) as package manager, you simple run
 
@@ -53,16 +60,27 @@ Since we use [npm](http://npmjs.org) as package manager, you simple run
 
 inside the directory.
 
-### Use you library elsewhere
+### Install your library elsewhere
 
-To use this library, define it either as rAppid dependency in the `package.json` or run `rappidjs install rappidjs-mystuff`. The rappid command will then link the library folder in the public dir as `mystuff`.
+To use this library, define it either as rAppid dependency in the `package.json` or run `rappidjs install rappidjs-mystuff`. The `rappid` command will then link the library folder in the public dir as `mystuff`.
 
-    ...
-    "rAppid": {
-        "type": "app",
-        "dependencies": {
-            "rAppid.js": "latest",
-                "rAppid.js-mystuff": "latest"
+    {
+        ...
+        "rAppid": {
+            "type": "app",
+            "dependencies": {
+                "rAppid.js": "latest",
+                    "rAppid.js-mystuff": "latest"
+            }
         }
+        ...
     }
-    ...
+
+### Use your library
+
+**TODO**
+
+### Find existing libraries
+
+**TODO**
+
