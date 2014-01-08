@@ -1,0 +1,68 @@
+On this page you should learn, how to create and share a component you have build for rappidjs.
+
+As an Example project you can use [rappidjs-google](https://github.com/rappid/rappidjs-google) which is a module we build to integrate Google Analytics to your rappidjs based application.
+
+### Create a library project
+
+First you have to create a directory for your root namespace, for example `mystuff`. Then place your components inside this directory and create a `package.json`-file and set the lib name to `mystuff`.
+
+    {
+        "name": "rappidjs-mystuff",
+        "preferGlobal": "false",
+        "version": "0.1.0",
+        "author": "you@example.org",
+        "contributors": [
+            "You <you@example.org>",
+        ],
+        "description": "Mystuff-library for rAppid.js.",
+        "lib": "mystuff",
+        "repository": {
+            "type": "git",
+            "url": "git://github.com/you/rappidjs-mystuff.git"
+        },
+        "dependencies": {
+            "rAppid.js": "latest"
+        },
+        "devDependencies": {
+            "chai": "*",
+            "mocha": "*"
+        },
+        "license": "MIT",
+        "engine": {
+            "node": ">=0.4"
+        },
+        "engines": {
+            "node": "*"
+        },
+        "homepage": "http://mystuff-rappidjs.example.org",
+        "optionalDependencies": {},
+        "rAppid": {
+            "type": "lib",
+            "dependencies": {
+                "rAppid.js": "latest"
+            }
+        }
+    }
+
+
+### publish it to npm
+
+Since we use [npm](http://npmjs.org) as package manager, you simple run
+
+    npm publish
+
+inside the directory.
+
+### Use you library elsewhere
+
+To use this library, define it either as rAppid dependency in the `package.json` or run `rappidjs install rappidjs-mystuff`. The rappid command will then link the library folder in the public dir as `mystuff`.
+
+    ...
+    "rAppid": {
+        "type": "app",
+        "dependencies": {
+            "rAppid.js": "latest",
+                "rAppid.js-mystuff": "latest"
+        }
+    }
+    ...
