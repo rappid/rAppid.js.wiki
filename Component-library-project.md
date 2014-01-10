@@ -46,7 +46,18 @@ First you have to create a directory for your root namespace, for example `mystu
 
 As you can see, we use *rappidjs* as prefix for the module name on npm, to mark it as a rappidjs-compatible module. This is not required but recommended.
 
-**TODO**: Example directory structure
+You should structure your project like in the following example:
+
+```
+/ 
+  /bin                   // contains all commands/scripts needed for un-/installation
+  /mystuff               // this is where you put the components of your library
+    /ProgressBar.xml     // example component
+    /ProgressBarClass.js 
+  /test                  // contains all component tests
+  /package.json          // package.json for npm installation
+```
+
 
 ### Test your custom library
 
