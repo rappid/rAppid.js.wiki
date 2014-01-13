@@ -42,7 +42,9 @@ Before a DataSource can be used it must be configured. This is usually done in X
 ```xml
    <data:RestDataSource cid="dataSource" cid="api" gateway="api" endPoint="api">
         <conf:DataSourceConfiguration>
-            <conf:ResourceConfiguration modelClassName="app.model.User" path="users"/>
+            <conf:ResourceConfiguration modelClassName="app.model.User" path="users">
+               <conf:ResourceConfiguration modelClassName="app.model.Image" path="images" />
+            </conf:ResourceConfiguration>
             <conf:ResourceConfiguration modelClassName="app.model.Company" path="companies" upsert="true"/>
         </conf:DataSourceConfiguration>
     </data:MongoDataSource>
@@ -52,11 +54,13 @@ The model classes contain the schema of the data. Have a look [[here|Defining-a-
 
 ### Instantiation of a collection
 
-Collections must be instantiated in the context of a specific DataSource. Therefor we call `createCollection` and pass in the Factory of the collection. This can be done like in the following example:
+Collections need to be instantiated in the context of a specific DataSource or a Model. In the root context of the datasource a collection can be created by calling `createCollection` and pass in the Factory of the collection. To create a sub collection in the context of the Model call `getCollection` with the name of the reference. The following example shows both cases:
 
 ```js
-var dataSource = this.$.dataSource; // dataSource from injection
-var users = dataSource.createCollection(Collection.of(User)); // creates a user collection instance 
+var dataSource = this.$.dataSource; // some dataSource
+var users = dataSource.createCollection(Collection.of(User)); // creates a user collection instance
+var user = users.createItem(2) // creates a user instance with ID = 2
+var images =  user.getCollection("images") // returns the sub collection 'images' of the user
 ```
 
 This returns a collection instance for fetching users. This collection is automatically cached inside the dataSource. So when this statement is called again the same collection instance will be returned. 
