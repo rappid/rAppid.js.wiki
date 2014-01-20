@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.7.2
+
+### features
+
+* implemented cid scope - you can now use cid in xaml within Repeat 
+* RadioGroup now working with repeat
+* support for value binding in `RadioGroup`
+* added support for header parameter in `RestDataSource`
+* added selected state for ui:Checkbox
+* implemented validator inheritance
+* introduced server side validators for ResourceHandler 
+* added find to `List`
+* removed `this.break()` and `this.return` from `List.each`
+
+### fixes
+
+* Injection values are set via `set`
+* changed "add:dom" to "dom:add"
+* keep async annotation for `ExternalInterface` callbacks 
+* fixed handling of plain js objects in bindings
+* fixed context determination for sub models in entities
+* fixed missing callBase for ExceptionHandler
+* fixed path handling in `StaticFileHandler` 
+* fixed checking of linked `Models` of `Entites` in `ResourceHandler`
+* fixed passing validation options
+* fixed auto close in NotificationManager
+* preserve license information by default in `rappidjs build`
+* fixed clear of ContentPlaceHolders in ModuleLoader, just clear external descriptors
+* fixed using of SchemaValidator
+* do not navigate with empty href and enabled pushState
+* fixed localStorage implementation determination (3rd party, chrome)
+* removed js:Script from several components
+* fixed classAttributes of ModuleLoader
+* cleanup code
+
+### optimization
+
+* optimized bind and unbind bus
+* optimized attribute evaluation
+* added BindingParser cache
+* cache isDomNodeAttribute result
+
+
+
+### CLI
+
+* exit code for `rappidjs build` command
+ 
 ## 0.7.1
 
 * rappidjs version command now can set the version
