@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.8.0
+
+### features
+
+* added possibility to create collection items of a specific type
+* ComponentLoader: lazy load components
+* tooltip manager
+* relative routes for ModuleLoader
+* added routeNotFound hook on history
+* added capture phase support for event listeners
+* added alternative selection mode to VirtualItemsView
+* added scrollBarSize attribute for TileList
+* added topPadding and leftPadding for ScrollContainer in VirtualItemsView
+
+### fixes
+
+* fixed RadioGroup for null values
+* fixed setting items to null in js:Repeat
+* removed support for js:Script and js:Import
+* options for a element to create history entries in pushstate
+* href rendering for pushstate urls
+* exit code != 0, for rappidjs commands exiting with an error
+* support for navigation within module.start sequence
+* wrap dialog within dialog container
+* fixed determination of child context in data source
+* fixed changing baselist and pageIndex in PagedDataView
+* fixed handling of SelectedItems list in SelectionView
+* don't add non callbacks to callback stack for synchronizeFunctionCall
+* free memory after synchronizeFunctionCall returned
+* fixed find parent scope for Entity without determinateScopeAttribute
+* fixed $context lose of cloned collections
+
 ## 0.7.2
 
 ### features
