@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.9.0
+
+### features
+
+* extended Dialog with header and content placeholder
+* added close behavior to menu button
+* updated moment.js
+* new component AutoSuggestionBox
+* refactored I18n to DataFormatter
+* field gets active class, when control has focus
+* added clear method to component loader
+* two way bindings in formatted xml for text area
+* make binding parser robust to line breaks
+* support for resultType in Models -> you can now PUT to resources that return an entity
+* fieldText now tunneling all attributes
+* added support for pure JS applications
+* added inverse flag and replaceRegEx to RegExValidator
+* optimized composing of entity references
+* added defaults to FilterDataView
+* added transformers to Entity
+* added workaround for devices supporting touch and mouse events
+
+### fixes
+
+* fixed getComputedStyle for FF
+* fixed checked attribute bug in IE9+
+* fixed browser detection for IE11
+* fixed possible null pointer exception in VirtualItemsView
+* fixed click event in VirtualItemsView
+* fixed slider for android devices
+* fixed composing and parsing of dependent object models
+* fixed converting empty string to primitive
+* fixed reading binding paths that re undefined
+* fixed cloning of injected elements in Bindable
+* fixed getPathComponentsForModelClass for sub resources
+* fixed slider to allow steps like 0.5 or 1.3
+* fixed rendering of label of Checkbox if set to empty string
+* fixed handling of empty keys in I18n
+* fixed RadioGroup behavior if not valid value is found
+* fixed dependentObjectCache if parent has no dependentObjectCache
+* fixed menu button close behavior to just primary mouse button 
+* fixed endpoint problem, if endpoint is not consistent belong requests
+
+### commands
+
+* improved build command
+* added packages support for build command
+
 ## 0.8.0
 
 ### features
