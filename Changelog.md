@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.10.0
+
+* extended Radio and Checkox with inputId and inputValue
+* moved parsePayloadOnCreate, parsePayloadOnUpdate into hooks
+* optimized getContextForChild in DataSource
+* input type='email' supported
+* optimized render method caching
+* optimized caching or rendered attributes
+* mediaQueries for componentLoader
+* draggable and title are now dom attributes
+* fixed cloning of default attributes that are binding definitions
+* updated underscore
+* moved cleanUpDescriptors into the build process
+* optimized parsing of text with bindings
+* fixed autofill for safari
+* changed initialization of invisible children
+* fixed order of visible children
+* fixed setting style attribute of dom element
+* pass option to getQueryParameter
+
 ## 0.9.0
 
 ### features
